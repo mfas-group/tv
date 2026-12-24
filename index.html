@@ -96,8 +96,8 @@ var $=function(i){return document.getElementById(i)},Q=location.search;
 function each(s,f){var l=document.querySelectorAll(s),i;for(i=0;i<l.length;i++)f(l[i],i)}
 var LOG=[],off='لسا ما انحفظت بالتلفزيون';
 function log(m){LOG.push(m);if(LOG.length>40)LOG.shift();if(APP)console.log(m);if(location.port!=='8080')return;try{var x=new XMLHttpRequest();x.open('GET','log?'+encodeURIComponent(m),true);x.send()}catch(e){}}
-/* every number on the screen passes here; 0-9 at his request */
-function ar(s){return String(s)}
+/* prayer times, Hijri date and Ramadan use Arabic digits; the clock and the Gregorian date stay in English */
+function ar(s){return String(s).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)})}
 function p2(n){return (n<10?'0':'')+n}
 
 /* ---- choices, kept on the TV ---- */
@@ -108,15 +108,16 @@ var AD=[['makkah-ali-mulla','علي ملا','مكة'],['makkah-farouq-hadrawi','
 var FAJR=['fajr-makkah-ali-mulla','علي ملا','مكة'];
 var DAY=['18675776','12491438','20508053','19177707','1474751','19348572','13044077','19321396'],EVE=['15494310','16473467','20486048'];
 var SC={auto:0,falls:['12491438','1474751'],sea:['20508053','18675776','13044077'],land:['19348572','19177707','19321396']};
-var /* 0-7 are always shown; 8-10 from Fajr to Dhuhr; 11-14 from Maghrib to Fajr. Second column: YouTube embed, then a fallback */
+var /* 0-8 are always shown; 9-11 from Fajr to Dhuhr; 12-15 from Maghrib to Fajr. Second column: YouTube embed, then a fallback */
 YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["الحرم النبوي", "lsOqkXH9reI live_stream?channel=UCROKYPep-UuODNwyipe6JMw", "n"],
-["محمد الزبيدي", "videoseries?list=PLbi9UdPlMRS4nL3qddu9fjMtj0_wp_jQi", "q"],
+["القرآن الكريم", "videoseries?list=PLbi9UdPlMRS4nL3qddu9fjMtj0_wp_jQi", "q"],
 ["علّمه البيان", "videoseries?list=UUF3O_-T7CU_FlFdTtHNXkrg", 3],
 ["تحفي", "videoseries?list=UUUsBwcOW9a61QpIDK-c3uvA", 5],
 ["اختيارات مصمم", "videoseries?list=UUPDIsIra6uGSaEPudIDmu6g", 4],
-["علم بلا ملل", "videoseries?list=UUxfR4F2Jz5hOD1JtnXQnYxw", 1],
-["ليال إنجليزي", "videoseries?list=UUisF3jJC4G2gEPKXjvk5OZA", 2],
+["علم مع سامي", "videoseries?list=UUxfR4F2Jz5hOD1JtnXQnYxw", 1],
+["إنجليزي مع ليال", "videoseries?list=UUisF3jJC4G2gEPKXjvk5OZA", 2],
+["كراج نبيل", "videoseries?list=UUYFSzoR8GPE-djLKjDB5MXQ", 6],
 ["أذكار الصباح", "OIWahnI8rSI", "am"],
 ["سورة البقرة", "xu7mvjsX5dM", "q"],
 ["سورة يس", "ThcG1idWAb8", "q"],
@@ -125,19 +126,19 @@ YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["سورة تبارك", "yNZBoil_4IE", "q"],
 ["سورة الدخان", "NbDAv2FBCnY", "q"]];
 var V=[
-['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد 28'],['سبحان الله وبحمده، سبحان الله العظيم','من الأذكار · متفق عليه'],
-['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح 5'],['«الكلمة الطيبة صدقة»','حديث شريف · متفق عليه'],
-['وَقُل رَّبِّ زِدْنِي عِلْمًا','طه 114'],['لا حول ولا قوة إلا بالله','من الأذكار · متفق عليه'],
-['وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','الطلاق 3'],['خير الكلام ما قلّ ودلّ','حكمة'],
-['إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','البقرة 153'],['«خيركم من تعلّم القرآن وعلّمه»','حديث شريف · رواه البخاري'],
-['فَاذْكُرُونِي أَذْكُرْكُمْ','البقرة 152'],['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير','من الأذكار · متفق عليه'],
-['لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ','إبراهيم 7'],['من جدّ وجد، ومن زرع حصد','حكمة'],
-['ادْعُونِي أَسْتَجِبْ لَكُمْ','غافر 60'],['اللهم صلِّ وسلّم على نبينا محمد','الصلاة على النبي ﷺ'],
-['وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ','الأعراف 156'],['«من لا يَرحم لا يُرحم»','حديث شريف · متفق عليه'],
-['وَقُولُوا لِلنَّاسِ حُسْنًا','البقرة 83'],['أستغفر الله وأتوب إليه','من الأذكار'],
-['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','البقرة 201'],['في التأنّي السلامة، وفي العجلة الندامة','حكمة'],
-['لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ','الزمر 53'],['«الدين النصيحة»','حديث شريف · رواه مسلم'],
-['وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ','الحديد 4'],['الحمد لله رب العالمين','من الأذكار']];
+['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد ٢٨'],['سبحان الله وبحمده، سبحان الله العظيم','من الأذكار · متفق عليه'],
+['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح ٥'],['«الكلمة الطيبة صدقة»','حديث شريف · متفق عليه'],
+['وَقُل رَّبِّ زِدْنِي عِلْمًا','طه ١١٤'],['لا حول ولا قوة إلا بالله','من الأذكار · متفق عليه'],
+['وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','الطلاق ٣'],['خير الكلام ما قلّ ودلّ','حكمة'],
+['إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','البقرة ١٥٣'],['«خيركم من تعلّم القرآن وعلّمه»','حديث شريف · رواه البخاري'],
+['فَاذْكُرُونِي أَذْكُرْكُمْ','البقرة ١٥٢'],['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير','من الأذكار · متفق عليه'],
+['لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ','إبراهيم ٧'],['من جدّ وجد، ومن زرع حصد','حكمة'],
+['ادْعُونِي أَسْتَجِبْ لَكُمْ','غافر ٦٠'],['اللهم صلِّ وسلّم على نبينا محمد','الصلاة على النبي ﷺ'],
+['وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ','الأعراف ١٥٦'],['«من لا يَرحم لا يُرحم»','حديث شريف · متفق عليه'],
+['وَقُولُوا لِلنَّاسِ حُسْنًا','البقرة ٨٣'],['أستغفر الله وأتوب إليه','من الأذكار'],
+['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','البقرة ٢٠١'],['في التأنّي السلامة، وفي العجلة الندامة','حكمة'],
+['لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ','الزمر ٥٣'],['«الدين النصيحة»','حديث شريف · رواه مسلم'],
+['وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ','الحديد ٤'],['الحمد لله رب العالمين','من الأذكار']];
 
 /* ---- time: always Riyadh (UTC+3), whatever the TV's zone. ?t=2026-12-24T17:09:50 fakes the clock ---- */
 var skew=0,ft=/[?&]t=([^&]+)/.exec(Q);if(ft)skew=Date.parse(ft[1]+'+03:00')-Date.now();
@@ -154,7 +155,7 @@ function hijri(d){var n=Math.floor(d.getTime()/864e5)-20768,i=0,m=6,y=1448,l;whi
 function toRam(d){var h=hijri(d),n=1-h[0],i=h[3],m=h[1];if(m===9)return 0;do{n+=29+ +HL.charAt(i++);m=m%12+1}while(m!==9);return n}
 function days(n){return n===1?'يوم واحد':n===2?'يومان':n<11?'أيام':'يوم'}
 function left(m){if(m<1)return 'الآن';var h=Math.floor(m/60),k=m%60,H=h===1?'ساعة':h===2?'ساعتين':ar(h)+(h<11?' ساعات':' ساعة'),K=k===1?'دقيقة':k===2?'دقيقتين':ar(k)+(k<11?' دقائق':' دقيقة');return !h?K:!k?H:H+' و'+K}
-var DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 /* ---- draw ---- */
 var lay='',vi=0,open=false,lastMin=-1;
@@ -163,9 +164,9 @@ function pickLay(ph){return S.lay!=='auto'?S.lay:ph==='day'?'b':ph==='eve'?'c':'
 function set(q,h){each(q,function(e){if(e._h!==h){e.innerHTML=h;e._h=h}})}
 function draw(){
 var d=now(),m=d.getUTCHours()*60+d.getUTCMinutes(),P=pray(d),h=hijri(d),i,n=0,next,wait,t='',R=toRam(d);
-set('.ck',ar(((d.getUTCHours()%12)||12)+':'+p2(d.getUTCMinutes())));
-var D=DN[d.getUTCDay()]+' '+ar(d.getUTCDate())+' '+MN[d.getUTCMonth()],HJ=ar(h[0])+' '+HM[h[1]-1]+' '+ar(h[2]);
-set('.d',HJ+'<br>'+D+' '+ar(d.getUTCFullYear()));
+set('.ck',((d.getUTCHours()%12)||12)+':'+p2(d.getUTCMinutes()));
+var D=DN[d.getUTCDay()]+' '+d.getUTCDate()+' '+MN[d.getUTCMonth()]+' '+d.getUTCFullYear(),HJ=ar(h[0])+' '+HM[h[1]-1]+' '+ar(h[2]);
+set('.d',HJ+'<br><bdi dir="ltr">'+D+'</bdi>');
 set('.rm',R>1?'<b class="cr">'+ar(R)+'</b>'+(R===2?'يومين':days(R))+' لرمضان':R?'رمضان بكرة إن شاء الله':'رمضان كريم');
 var F=[P[0],P[2],P[3],P[4],P[5]];while(n<5&&F[n][1]<m)n++;
 if(n===5){next=0;wait=1440-m+pray(new Date(d.getTime()+864e5))[0][1]}else{next=n;wait=F[n][1]-m}
@@ -221,16 +222,16 @@ awake()}
 function awake(){if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(function(){log('wakelock ok')},function(e){log('wakelock '+e.name)});else log('wakelock none')}
 
 /* ---- shortcuts and settings ---- */
-var IC={k:'<path d="M14 24l18-7 18 7v24l-18 6-18-6z" fill="#15191c"/><path d="M14 30l18-6 18 6" stroke="#E9BE62" stroke-width="4" fill="none"/><path d="M32 24v30" stroke="#33393d" stroke-width="1.5"/>',
+var IC={k:'<path d="M10 20h44v35H10z" fill="#000"/><path d="M10 20l5-6h34l5 6z" fill="#2a2a2a"/><path d="M10 27h44v5H10z" fill="#E9BE62"/><path d="M36 39h9v16h-9z" fill="#E9BE62"/>',
 n:'<path d="M20 40c-3-15 6-20 12-24 6 4 15 9 12 24z" fill="#1E8A5F"/><path d="M32 16v-7" stroke="#E9BE62" stroke-width="3"/><path d="M17 40h30v13H17z" fill="#F4EFE2"/>',
 q:'<path d="M32 21c-6-4-13-4-19-2v28c6-2 13-2 19 2 6-4 13-4 19-2V19c-6-2-13-2-19 2z" fill="#F4EFE2"/><path d="M32 21v28M18 27l9 1M18 34l9 1M46 27l-9 1M46 34l-9 1" stroke="#0E6B57" stroke-width="2.5"/>',
 am:'<circle cx="32" cy="32" r="11" fill="#FFD98A"/><path d="M32 10v7M32 47v7M10 32h7M47 32h7M16 16l5 5M43 43l5 5M48 16l-5 5M21 43l-5 5" stroke="#FFD98A" stroke-width="4" stroke-linecap="round"/>',pm:'<path d="M40 14a19 19 0 100 36 22 22 0 010-36z" fill="#FFE9B8"/>',
 s:'<path d="M32 23a9 9 0 100 18 9 9 0 000-18z" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 12v7M32 45v7M12 32h7M45 32h7M18 18l5 5M41 41l5 5M46 18l-5 5M23 41l-5 5" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'},
 BG={k:'#CFE3E8',n:'#CFE3E8',q:'#0E6B57',am:'#2F7EA8',pm:'#2B3A67',s:'#33505a'};
 function ico(x){return typeof x==='number'?'<i style="background-image:url(ch-'+x+'.jpg)"></i>':'<i style="background-color:'+BG[x]+'"><svg viewBox="0 0 64 64">'+IC[x]+'</svg></i>'}
-function tiles(pl){var s='',i;for(i=0;i<8;i++)s+='<div class="tl f" data-y="'+i+'">'+ico(YT[i][2])+YT[i][0]+'</div>';return s+(pl?'':'<div class="tl f" data-s="1">'+ico('s')+'الإعدادات</div>')}
+function tiles(pl){var s='',i;for(i=0;i<9;i++)s+='<div class="tl f" data-y="'+i+'">'+ico(YT[i][2])+YT[i][0]+'</div>';return s+(pl?'':'<div class="tl f" data-s="1">'+ico('s')+'الإعدادات</div>')}
 each('.sc',function(e){e.innerHTML=tiles(e.parentNode.id==='e')});
-function timed(m,P){var a=m>=P[0][1]&&m<P[2][1]?8:m>=P[4][1]||m<P[0][1]?11:0,z=a===8?11:15,s='';if(a)for(;a<z;a++)s+='<div class="tt f" data-y="'+a+'">'+ico(YT[a][2])+YT[a][0]+'</div>';
+function timed(m,P){var a=m>=P[0][1]&&m<P[2][1]?9:m>=P[4][1]||m<P[0][1]?12:0,z=a===9?12:16,s='';if(a)for(;a<z;a++)s+='<div class="tt f" data-y="'+a+'">'+ico(YT[a][2])+YT[a][0]+'</div>';
 if($('e').querySelector('.tm')._h!==s){var k=cur&&cur.parentNode.className==='tm';set('.tm',s);if(k)cur=null}return s?' hs':''}
 
 /* ---- YouTube inside the screen: the video on the right, clock and dates on the left ---- */
@@ -238,7 +239,7 @@ var tube=null,tfr=null,tpl=1,tready=false,tto;
 function cmd(f){if(tfr&&tfr.contentWindow)tfr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[],id:1}),'*')}
 function tmsg(t){$('ytm').innerHTML=t}
 function load(n){var L=YT[tube][1].split(' ');clearTimeout(tto);tready=false;tpl=1;if(tfr)tfr.parentNode.removeChild(tfr);tfr=null;
-if(n>=L.length){tmsg('هالمقطع ما بيشتغل هون حالياً');return}
+if(n>=L.length){tmsg(tube===8?'أول فيديو لكراج نبيل عالطريق':'هالمقطع ما بيشتغل هون حالياً');return}
 tmsg('عم يفتح…');var f=document.createElement('iframe'),u=L[n];f.setAttribute('allow','autoplay; encrypted-media');f.setAttribute('tabindex','-1');f._n=n;
 f.onload=function(){var k=0,t=setInterval(function(){if(tready||++k>20||tfr!==f){clearInterval(t);return}try{f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}','*')}catch(e){}},500)};
 f.src='https://www.youtube.com/embed/'+u+(u.indexOf('?')<0?'?':'&')+(/[?&]mute/.test(Q)?'mute=1&':'')+'autoplay=1&playsinline=1&rel=0&hl=ar&enablejsapi=1&origin='+encodeURIComponent(location.origin);
@@ -272,8 +273,8 @@ function greet(d){var H=d.getUTCHours(),t=H>=4&&H<12?'am':H>=16&&H<24?'pm':'',L=
 set('#wel',S.fam&&!open&&tube===null?L[Math.floor(d.getTime()/12e4)%L.length]:'');$('wel').className=lay}
 function digit(n){if(pad===null)return;if(n==='<'){pad=pad.slice(0,-1);padMsg='';build();return}if(n==='x'){pad=null;build();return}
 if(pad.length>=8)return;pad+=n;padMsg='';if(pad.length===8){var c=pad;padMsg='لحظة…';family(c,function(ok){if(ok){S.code=c;S.fam=true;pad=null;save()}else{pad='';padMsg='الرمز مو صحيح، جرّب مرة ثانية'}if(open)build()})}build()}
-function keypad(){var s='<div id="pad"><h1>رمز عبارات العيلة</h1><p>'+(ar(pad)+'––––––––'.slice(pad.length)).split('').join(' ')+'</p><em>'+(padMsg||'8 أرقام، مرة وحدة بس')+'</em><div>',K='123456789<0x',i;
-for(i=0;i<12;i++)s+='<div class="o f" data-k="n:'+(K.charAt(i)==='<'?'&lt;':K.charAt(i))+'">'+(i===9?'امسح':i===11?'رجوع':ar(K.charAt(i)))+'</div>';return s+'</div></div>'}
+function keypad(){var s='<div id="pad"><h1>رمز عبارات العيلة</h1><p>'+(pad+'––––––––'.slice(pad.length)).split('').join(' ')+'</p><em>'+(padMsg||'8 أرقام، مرة وحدة بس')+'</em><div>',K='123456789<0x',i;
+for(i=0;i<12;i++)s+='<div class="o f" data-k="n:'+(K.charAt(i)==='<'?'&lt;':K.charAt(i))+'">'+(i===9?'امسح':i===11?'رجوع':K.charAt(i))+'</div>';return s+'</div></div>'}
 function build(){if(pad!==null){var pk=cur&&cur.getAttribute('data-k');$('set').innerHTML=keypad();cur=null;var got=false;each('#set .f',function(e){if(e.getAttribute('data-k')===pk){focus(e);got=true}});if(!got)focus($('set').querySelector('.f'));return}
 var s='<div class="hd"><h1>الإعدادات</h1><span>'+off+' · Chrome '+((/Chrome\/(\d+)/.exec(navigator.userAgent)||[])[1]||'?')+' · الأسهم للتنقل، OK للاختيار</span></div>',i;
 function at(x,y,w){return ' style="right:'+x+'px;top:'+y+'px'+(w?';width:'+w+'px':'')+'"'}
@@ -283,7 +284,7 @@ for(i=0;i<10;i++){if(i%2===0&&(i===0||AD[i][2]!==AD[i-1][2]))s+='<div class="l"'
 s+=opt('ad:'+AD[i][0],AD[i][1],!S.alt&&S.ad===AD[i][0],144+(i%2)*490,164+Math.floor(i/2)*90,476,playing===AD[i][0]?'⏸ وقّف':S.ad===AD[i][0]&&!S.alt?'▶ اسمع':'')}
 s+=opt('alt','الحرمان بالتناوب، كل يوم مؤذن',S.alt,144,614,966,S.alt?'شغّال':'مُطفأ');
 s+='<h2'+at(1168,104)+'>أذان الفجر <em>«الصلاة خير من النوم»</em></h2>'+opt('fajr','علي ملا · مكة',true,1168,164,552,playing===FAJR[0]?'⏸ وقّف':'▶ اسمع');
-s+='<h2'+at(1168,274)+'>الصوت</h2>'+opt('on','الأذان وقت الصلاة',S.on,1168,334,552,S.on?'شغّال':'مُطفأ')+opt('vol','علوّ الصوت',false,1168,424,552,ar(S.vol)+' من 10',0)+opt('try','جرّب الأذان',false,1168,514,246,'▶',0)+opt('pt','أوقات الصلاة',S.pt,1430,514,290,S.pt?'ظاهرة':'مخفية',0)+opt('fam','عبارات العيلة',famOk&&S.fam,1168,614,340,famOk?(S.fam?'شغّال':'مُطفأ'):'رمز',0)+opt('x','رجوع',false,1524,614,196,'',0);
+s+='<h2'+at(1168,274)+'>الصوت</h2>'+opt('on','الأذان وقت الصلاة',S.on,1168,334,552,S.on?'شغّال':'مُطفأ')+opt('vol','علوّ الصوت',false,1168,424,552,S.vol+' من 10',0)+opt('try','جرّب الأذان',false,1168,514,246,'▶',0)+opt('pt','أوقات الصلاة',S.pt,1430,514,290,S.pt?'ظاهرة':'مخفية',0)+opt('fam','عبارات العيلة',famOk&&S.fam,1168,614,340,famOk?(S.fam?'شغّال':'مُطفأ'):'رمز',0)+opt('x','رجوع',false,1524,614,196,'',0);
 function pic(k,l,u,sel,x){return '<div class="k f'+(sel?' sel':'')+'" data-k="'+k+'"'+at(x,774)+'><i style="background-image:url('+u+'.jpg)"></i>'+l+'</div>'}
 s+='<h2'+at(0,712)+'>شكل الشاشة</h2>'+pic('lay:auto','يتبدّل لحاله','18675776',S.lay==='auto',0)+pic('lay:a','هادئ','th-1',S.lay==='a',214)+pic('lay:b','لوحة جانبية','th-2',S.lay==='b',428)+pic('lay:c','الساعة بالوسط','th-3',S.lay==='c',642);
 s+='<h2'+at(882,712)+'>المناظر</h2>'+pic('sc:auto','حسب الوقت','15494310',S.sc==='auto',882)+pic('sc:falls','شلالات','12491438',S.sc==='falls',1096)+pic('sc:sea','بحر وبحيرات','20508053',S.sc==='sea',1310)+pic('sc:land','جبال وصحراء','19348572',S.sc==='land',1524);
