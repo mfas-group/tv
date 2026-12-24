@@ -236,9 +236,10 @@ document.addEventListener('click',function(e){var first=!touched;touch();var t=e
 if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.register('sw.js').then(function(r){log('sw ok');function up(){r.update()['catch'](function(){})}setInterval(up,216e5);addEventListener('online',up);
 navigator.serviceWorker.ready.then(function(){log('offline ready');off='محفوظة، بتشتغل بدون نت ✓';if(open)build()})},function(e){log('sw failed '+e.name);off='المتصفح ما بيحفظها بدون نت'});
-navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had){had=true;return}var t=setInterval(function(){if(!playing&&!open){clearInterval(t);location.reload()}},5000)})}else{log('sw none');off='المتصفح ما بيحفظها بدون نت'}
+/* the new version shows at the next opening. Reloading a running screen would lock the adhan sound again, so only reload one nobody has pressed OK on */
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!touched)location.reload();had=true})}else{log('sw none');off='المتصفح ما بيحفظها بدون نت'}
 /* ---- fit any TV size ---- */
-function fit(){var w=innerWidth,h=innerHeight,k=Math.min(w/1920,h/1080),s=$('stage');s.style.transform=s.style.webkitTransform='translate('+(w-1920*k)/2+'px,'+(h-1080*k)/2+'px) scale('+k+')'}
+function fit(){var w=innerWidth,h=innerHeight,k=Math.min(w/1920,h/1080),s=$('stage');s.style.transform=s.style.webkitTransform='translate('+(w-1920*k)/2+'px,'+(h-1080*k)/2+'px) scale('+k+')';var X=Math.ceil((w/k-1920)/2)+20,Y=Math.ceil((h/k-1080)/2)+20;each('.sh,#ad',function(e){e.style.left=e.style.right=-X+'px';e.style.top=e.style.bottom=-Y+'px';e.style.width=e.style.height='auto'});$('ad').style.paddingTop=Y+'px'}
 addEventListener('resize',fit);fit();
 document.addEventListener('visibilitychange',function(){log('visibility '+document.visibilityState);if(document.visibilityState==='visible'){go();if(touched)awake()}});
 var t0=Date.now(),last=t0,n=0;setInterval(function(){var t=Date.now();if(t-last>20000)log('gap '+Math.round((t-last)/1000)+'s');last=t;draw();if(v.paused&&v.src&&document.visibilityState!=='hidden')go();if(++n%60===0)log('alive '+Math.round((t-t0)/1000)+'s video='+(v.paused?'paused':'playing'))},1000);
