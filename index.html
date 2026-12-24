@@ -93,6 +93,7 @@ html.hs:not(.nt) #c .tm{bottom:auto;top:436px}html.hs:not(.nt) #c .v,html.hs:not
 <script>
 /* Plain ES5 and old CSS on purpose: older Samsung TVs run Chromium 47-69. */
 (function(){
+/*APP*/var APP=/BaytTV\//.test(navigator.userAgent); /* inside our Android TV app: sound needs no press, files are already on the TV */
 var $=function(i){return document.getElementById(i)},Q=location.search;
 function each(s,f){var l=document.querySelectorAll(s),i;for(i=0;i<l.length;i++)f(l[i],i)}
 var LOG=[],off='لسا ما انحفظت بالتلفزيون';
@@ -122,9 +123,9 @@ YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["سورة البقرة", "xu7mvjsX5dM", "q"],
 ["سورة يس", "ThcG1idWAb8", "q"],
 ["أذكار المساء", "TGtdZmxsM5Q", "pm"],
-["سورة الدخان", "NbDAv2FBCnY", "q"],
+["سورة الواقعة", "mMuT4OzcUjY", "q"],
 ["سورة تبارك", "yNZBoil_4IE", "q"],
-["سورة الواقعة", "mMuT4OzcUjY", "q"]];
+["سورة الدخان", "NbDAv2FBCnY", "q"]];
 var V=[
 ['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد 28'],['سبحان الله وبحمده، سبحان الله العظيم','من الأذكار · متفق عليه'],
 ['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح 5'],['«الكلمة الطيبة صدقة»','حديث شريف · متفق عليه'],
@@ -195,16 +196,20 @@ set('#sun',s)}
 function show(id){each('.s',function(e){e.className=e.id===id?'s on':'s'});cur=null;each('.f',function(e){e.className=e.className.replace(' cur','')})}
 
 /* ---- moving nature: a still picture sits behind the video, so it is never black ---- */
-var v=$('v'),curPh='',clip='';
+var v=$('v'),vs=v,curPh='',clip='';
+/* TV browsers put their own seek bar and buttons over any <video> on the page and give the remote to it.
+   So there the clip plays outside the page and is painted on a canvas. Our app has no such bar. */
+if(!APP)(function(){var c=document.createElement('canvas'),x=c.getContext('2d'),l=0;c.width=1280;c.height=720;v.parentNode.replaceChild(c,v);c.id='v';vs=c;
+v=document.createElement('video');v.muted=true;v.loop=true;v.setAttribute('playsinline','');
+(function paint(t){requestAnimationFrame(paint);if(t-l<30||v.paused||v.readyState<2)return;l=t;x.drawImage(v,0,0,1280,720)})(0)})();
 function scene(first){if(tube!==null)return;var L=SC[S.sc]||(curPh==='day'?DAY:EVE);if(first)vi=S.sc==='auto'&&curPh==='day'?Math.floor(now().getTime()/864e5)%L.length:0;else vi++;
-var c=L[vi%L.length];if(c===clip)return;clip=c;v.style.opacity=0;
+var c=L[vi%L.length];if(c===clip)return;clip=c;vs.style.opacity=0;
 setTimeout(function(){$('bg').style.backgroundImage='url('+c+'.jpg)';v.src=c+'.mp4';v.muted=true;go()},first&&!v.src?0:1500)}
 function go(){var p=v.play();if(p&&p['catch'])p['catch'](function(e){if(e.name!=='AbortError')log('video blocked '+e.name)})}
-v.addEventListener('playing',function(){v.style.opacity=1});v.addEventListener('error',function(){v.style.opacity=0;log('video error '+clip+' '+(v.error&&v.error.code))});
+v.addEventListener('playing',function(){vs.style.opacity=1});v.addEventListener('error',function(){vs.style.opacity=0;log('video error '+clip+' '+(v.error&&v.error.code))});
 setInterval(function(){scene(false)},6*6e4);
 
 /* ---- adhan ---- */
-/*APP*/var APP=/BaytTV\//.test(navigator.userAgent); /* inside our Android TV app: sound needs no press, files are already on the TV */
 var au=new Audio(),touched=APP,playing='',preT;
 function voice(name){if(name==='الفجر')return FAJR;var i,x=AD[0];for(i=0;i<AD.length;i++)if(AD[i][0]===S.ad)x=AD[i];if(S.alt)x=AD[Math.floor(now().getTime()/864e5)%6];return x}
 function preload(name){if(playing)return;var f=voice(name)[0]+'.mp3';if(au._f!==f){au._f=f;au.src=f;au.preload='auto';au.load()}}
