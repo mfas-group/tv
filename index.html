@@ -115,9 +115,9 @@ YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["علّمه البيان", "videoseries?list=UUF3O_-T7CU_FlFdTtHNXkrg", 3],
 ["تحفي", "videoseries?list=UUUsBwcOW9a61QpIDK-c3uvA", 5],
 ["اختيارات مصمم", "videoseries?list=UUPDIsIra6uGSaEPudIDmu6g", 4],
-["علم مع سامي", "videoseries?list=UUxfR4F2Jz5hOD1JtnXQnYxw", 1],
 ["إنجليزي مع ليال", "videoseries?list=UUisF3jJC4G2gEPKXjvk5OZA", 2],
 ["كراج نبيل", "videoseries?list=UUYFSzoR8GPE-djLKjDB5MXQ", 6],
+["علم مع سامي", "videoseries?list=UUxfR4F2Jz5hOD1JtnXQnYxw", 1],
 ["أذكار الصباح", "OIWahnI8rSI", "am"],
 ["سورة البقرة", "xu7mvjsX5dM", "q"],
 ["سورة يس", "ThcG1idWAb8", "q"],
@@ -239,7 +239,7 @@ var tube=null,tfr=null,tpl=1,tready=false,tto;
 function cmd(f){if(tfr&&tfr.contentWindow)tfr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[],id:1}),'*')}
 function tmsg(t){$('ytm').innerHTML=t}
 function load(n){var L=YT[tube][1].split(' ');clearTimeout(tto);tready=false;tpl=1;if(tfr)tfr.parentNode.removeChild(tfr);tfr=null;
-if(n>=L.length){tmsg(tube===8?'أول فيديو لكراج نبيل عالطريق':'هالمقطع ما بيشتغل هون حالياً');return}
+if(n>=L.length){tmsg(tube===7?'أول فيديو لكراج نبيل عالطريق':'هالمقطع ما بيشتغل هون حالياً');return}
 tmsg('عم يفتح…');var f=document.createElement('iframe'),u=L[n];f.setAttribute('allow','autoplay; encrypted-media');f.setAttribute('tabindex','-1');f._n=n;
 f.onload=function(){var k=0,t=setInterval(function(){if(tready||++k>20||tfr!==f){clearInterval(t);return}try{f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}','*')}catch(e){}},500)};
 f.src='https://www.youtube.com/embed/'+u+(u.indexOf('?')<0?'?':'&')+(/[?&]mute/.test(Q)?'mute=1&':'')+'autoplay=1&playsinline=1&rel=0&hl=ar&enablejsapi=1&origin='+encodeURIComponent(location.origin);
