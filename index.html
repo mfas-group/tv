@@ -5,6 +5,7 @@
 @font-face{font-family:P;font-weight:300;src:url(a300.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFF}
 @font-face{font-family:P;font-weight:400;src:url(a400.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFF}
 @font-face{font-family:P;font-weight:600;src:url(a600.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFF}
+@font-face{font-family:P;font-weight:300;src:url(l3.woff2);unicode-range:U+0000-00FF}
 @font-face{font-family:P;font-weight:400;src:url(l.woff2);unicode-range:U+0000-00FF}
 @font-face{font-family:P;font-weight:600;src:url(l6.woff2);unicode-range:U+0000-00FF}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -26,37 +27,40 @@ html,body{height:100%;overflow:hidden;background:#1d3f49;color:#fff;font-family:
 #a .tm{right:0;bottom:142px}#c .tm{left:0;right:0;bottom:142px;justify-content:center}#b .tm{left:96px;width:1010px;bottom:334px;justify-content:center}html.hs #b .v{bottom:440px}
 html.hs:not(.nt) #c .tm{bottom:auto;top:436px}html.hs:not(.nt) #c .v,html.hs:not(.nt) #a .tm{visibility:hidden}
 /* youtube inside */
-#e .sh{background:rgba(6,20,28,.72)}#e .sd{position:absolute;left:60px;top:56px;width:460px;bottom:56px;text-align:center}#e .ck{font-size:170px;line-height:1.15}#e .d{font-size:35px;line-height:1.5}#e .rm{font-size:33px;margin-top:14px}#e .nx{font-size:37px;line-height:1.5;margin-top:22px;padding-top:20px;border-top:2px solid rgba(255,255,255,.25)}
+#e .sh{background:rgba(6,20,28,.72)}#e .sd{position:absolute;left:60px;top:56px;width:460px;bottom:56px;text-align:center}#e .ck{font-size:128px;line-height:1.15}#e .d{font-size:28px;line-height:1.5}#e .rm{font-size:27px;margin-top:10px}#e .nx{font-size:30px;line-height:1.5;margin-top:22px;padding-top:20px;border-top:2px solid rgba(255,255,255,.25)}
 #e .bt{position:absolute;left:0;right:0;bottom:0}#e .bt h3{font-size:36px;margin-bottom:16px;color:#FFE3A6}#e .bt .o{position:static;justify-content:center;margin-top:12px}
 #e .sc,#e .tm{right:60px;width:1300px;justify-content:center}#e .sc{position:absolute;bottom:56px}#e .tm{bottom:192px}
-#yt{display:none;position:absolute;right:60px;top:56px;width:1300px;height:731px;background:#000;border-radius:18px;overflow:hidden}#yt.on{display:block}#yt.big{right:0;top:0;width:1920px;height:1080px;border-radius:0;z-index:5}#yt iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}#yt p{position:absolute;left:80px;right:80px;top:44%;text-align:center;font-size:40px;color:#cfdcd7}
-#wel{position:absolute;top:46px;left:100px;width:640px;text-align:left;font-size:46px;line-height:64px;font-weight:600;color:#FFE3A6;text-shadow:0 2px 14px rgba(0,25,35,.85);white-space:nowrap}
-#wel small{display:block;font-size:34px;line-height:44px;color:#fff;font-weight:400}#wel.b{left:0;text-align:center;width:1010px;font-size:50px;top:60px;padding-left:96px;width:1106px}
+#yt{display:none;position:absolute;right:60px;top:56px;width:1300px;height:731px;background:#000;border-radius:18px;overflow:hidden}#yt.on{display:block}#yt.big{right:0;top:0;width:1920px;height:1080px;border-radius:0;z-index:5}#yt.bar{height:950px}
+#fx,#fb{display:none;position:absolute;z-index:6}#yt.big~#fx{display:block;left:36px;top:36px;width:84px;height:84px;line-height:84px;border-radius:50%;text-align:center;font-size:44px;background:rgba(10,25,32,.6);opacity:.7}#yt.bar~#fx{display:none}
+#yt.bar~#fb{display:flex;left:0;right:0;bottom:0;height:130px;align-items:center;justify-content:center;background:#0a1920}#fb .o{position:static;margin:0 14px;min-width:330px;justify-content:center}.pr #fx,.pr #fb{visibility:hidden}
+#yt iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}#yt p{position:absolute;left:80px;right:80px;top:44%;text-align:center;font-size:40px;color:#cfdcd7}
+#wel{position:absolute;top:46px;left:100px;width:640px;text-align:left;font-size:37px;line-height:52px;font-weight:600;color:#FFE3A6;text-shadow:0 2px 14px rgba(0,25,35,.85);white-space:nowrap}
+#wel small{display:block;font-size:28px;line-height:38px;color:#fff;font-weight:400}#wel.b{left:0;text-align:center;width:1010px;font-size:40px;top:60px;padding-left:96px;width:1106px}
 #pad{width:760px;margin:90px auto 0;text-align:center}#pad p{font-size:72px;margin:26px 0 6px;letter-spacing:6px;direction:ltr}#pad em{font-style:normal;font-size:30px;color:#FFD98A}#pad>div{position:relative;margin-top:26px;font-size:0;direction:ltr}
 #set #pad .o{position:static;display:inline-block;width:230px;height:104px;line-height:104px;margin:8px;padding:0;text-align:center;font-size:40px}
 .show .f.cur,.f:hover{background:#fff!important;color:#14242b!important;box-shadow:0 0 0 6px #FFD98A}
 /* 1 calm */
 #a .sh{background:linear-gradient(0deg,rgba(8,30,38,.82),rgba(8,30,38,.28) 40%,rgba(8,30,38,0) 62%),linear-gradient(270deg,rgba(8,30,38,.55),rgba(8,30,38,0) 60%)}
-#a .ck{font-size:290px;margin-top:-6px;text-align:right}#a .d{font-size:42px;margin-top:22px}
-#a .rm{display:flex;align-items:baseline;margin-top:10px;text-shadow:0 2px 16px rgba(0,25,35,.75)}#a .rm b{font-size:64px;line-height:1.1;margin:0 14px;font-weight:600}#a .rm span{font-size:42px}
-#a .v{position:absolute;right:0;top:560px;width:1500px;font-size:54px;line-height:1.6;text-shadow:0 2px 14px rgba(0,25,35,.7)}.v small{display:block;font-size:30px}
+#a .ck{font-size:200px;margin-top:-6px;text-align:right}#a .d{font-size:32px;margin-top:16px}
+#a .rm{display:flex;align-items:baseline;margin-top:10px;text-shadow:0 2px 16px rgba(0,25,35,.75)}#a .rm b{font-size:44px;line-height:1.1;margin:0 14px;font-weight:600}#a .rm span{font-size:32px}
+#a .v{position:absolute;right:0;top:560px;width:1500px;font-size:44px;line-height:1.6;text-shadow:0 2px 14px rgba(0,25,35,.7)}.v small{display:block;font-size:25px}
 #a .pr{position:absolute;bottom:164px;right:0;left:0;display:flex;justify-content:space-between;align-items:flex-end}
-.p{font-size:34px}.p b{display:block;font-size:54px;font-weight:400;line-height:1.25}.p.n{color:#FFD98A}.p.n b{font-weight:600}
+.p{font-size:28px}.p b{display:block;font-size:42px;font-weight:400;line-height:1.25}.p.n{color:#FFD98A}.p.n b{font-weight:600}
 #a .sc{position:absolute;bottom:0;right:0;left:0}
 /* 2 panel */
 #b .pn{position:absolute;top:54px;bottom:54px;right:96px;width:660px;border-radius:40px;background:rgba(250,252,250,.96);color:#12302b;padding:44px 48px}
-#b .ck{font-size:190px;text-align:center}#b .d{font-size:33px;text-align:center;margin-top:14px;color:#33544d}
-#b .r{display:flex;justify-content:space-between;align-items:center;font-size:37px;height:74px;padding:0 26px;border-radius:18px}
-#b .r.o{color:#5d746e}#b .r.n{background:#0E6B57;color:#fff;height:96px;font-size:42px}#b .r i{font-style:normal;font-size:29px}
-#b .ls{margin-top:30px}#b .rm{position:absolute;left:48px;right:48px;bottom:40px;font-size:36px;text-align:center;border-top:2px solid #cfdcd7;padding-top:26px}#b .rm b{font-size:58px;color:#0E6B57;padding:0 8px}
-#b .v{position:absolute;left:96px;width:1010px;bottom:360px;font-size:50px;line-height:1.6;text-align:center;text-shadow:0 2px 14px rgba(0,30,25,.95),0 0 50px rgba(0,30,25,.8)}
+#b .ck{font-size:145px;text-align:center}#b .d{font-size:28px;text-align:center;margin-top:14px;color:#33544d}
+#b .r{display:flex;justify-content:space-between;align-items:center;font-size:32px;height:74px;padding:0 26px;border-radius:18px}
+#b .r.o{color:#5d746e}#b .r.n{background:#0E6B57;color:#fff;height:84px;font-size:34px}#b .r i{font-style:normal;font-size:25px}
+#b .ls{margin-top:30px}#b .rm{position:absolute;left:48px;right:48px;bottom:36px;font-size:29px;text-align:center;border-top:2px solid #cfdcd7;padding-top:26px}#b .rm b{font-size:42px;color:#0E6B57;padding:0 8px}
+#b .v{position:absolute;left:96px;width:1010px;bottom:360px;font-size:42px;line-height:1.6;text-align:center;text-shadow:0 2px 14px rgba(0,30,25,.95),0 0 50px rgba(0,30,25,.8)}
 #b .sh{background:linear-gradient(0deg,rgba(0,35,30,.8),rgba(0,35,30,0) 50%)}
 #b .sc{position:absolute;left:96px;width:1010px;bottom:54px;justify-content:center;flex-wrap:wrap;padding:0 100px;box-sizing:border-box}#b .tl{margin:12px 6px 0}
 /* 3 sun */
 #c .sh{background:linear-gradient(0deg,rgba(6,14,24,.85),rgba(6,14,24,.45) 55%,rgba(6,14,24,.45))}
-#c .top{font-size:36px;height:62px;line-height:54px}#c .top span{display:block}#c .ck{font-size:240px;text-align:center;margin-top:8px}
-.nt #c .ck{font-size:300px;margin-top:60px}.nt #c .nx{font-size:52px}.nt #c .v{font-size:54px;margin-top:34px}.nt #sun,.nt #a .p,.nt #b .r{display:none}.nt #a .p.n{display:block}.nt #a .pr{justify-content:flex-end;text-align:left}.nt #a .v{width:1240px}.nt #b .r.n{display:flex}.nt #b .pn{bottom:auto;padding-bottom:180px}
-#c .nx{text-align:center;font-size:44px;margin-top:10px}#c .v{text-align:center;font-size:46px;margin-top:16px;line-height:1.5}
+#c .top{font-size:29px;height:62px;line-height:42px}#c .top span{display:block}#c .ck{font-size:190px;text-align:center;margin-top:8px}
+.nt #c .ck{font-size:210px;margin-top:130px}.nt #c .nx{font-size:38px}.nt #c .v{font-size:44px;margin-top:34px}.nt #sun,.nt #a .p,.nt #b .r{display:none}.nt #a .p.n{display:block}.nt #a .pr{justify-content:flex-end;text-align:left}.nt #a .v{width:1240px}.nt #b .r.n{display:flex}.nt #b .pn{bottom:auto;padding-bottom:130px}
+#c .nx{text-align:center;font-size:35px;margin-top:10px}#c .v{text-align:center;font-size:39px;margin-top:16px;line-height:1.5}
 #sun{position:absolute;left:0;bottom:146px;overflow:visible}#c .sc{position:absolute;bottom:0;left:0;right:0;justify-content:center}
 /* settings */
 #d .sh{background:rgba(9,20,30,.84)}#d h1{font-size:58px}#d .hd{display:flex;justify-content:space-between;align-items:center}#d .hd span{font-size:30px}
@@ -76,8 +80,9 @@ html.hs:not(.nt) #c .tm{bottom:auto;top:436px}html.hs:not(.nt) #c .v,html.hs:not
 <div class="s" id="a"><div class="sh"></div><div class="in"><div class="ck"></div><div class="d"></div><div class="rm"></div><div class="v"></div><div class="pr"></div><div class="tm"></div><div class="sc"></div></div></div>
 <div class="s" id="b"><div class="sh"></div><div class="pn"><div class="ck"></div><div class="d"></div><div class="ls"></div><div class="rm"></div></div><div class="v"></div><div class="tm"></div><div class="sc"></div></div>
 <div class="s" id="c"><div class="sh"></div><div class="in"><div class="top"><span class="d"></span><span class="g rm"></span></div><div class="ck"></div><div class="nx"></div><div class="v"></div><svg id="sun" width="1720" height="330"></svg><div class="tm"></div><div class="sc"></div></div></div>
-<div class="s" id="e"><div class="sh"></div><div class="sd"><div class="ck"></div><div class="d"></div><div class="g rm"></div><div class="nx"></div><div class="bt"><h3 class="nw"></h3><div class="o f" data-t="big">⛶ ملء الشاشة</div><div class="o f" data-t="pp" id="pp"></div><div class="o f" data-t="x">✕ رجوع للشاشة</div></div></div><div class="tm"></div><div class="sc"></div></div>
+<div class="s" id="e"><div class="sh"></div><div class="sd"><div class="ck"></div><div class="d"></div><div class="g rm"></div><div class="nx"></div><div class="bt"><h3 class="nw"></h3><div class="o f" data-t="big">⛶ ملء الشاشة</div><div class="o f" data-t="pp"></div><div class="o f" data-t="x">✕ رجوع للشاشة</div><div class="o f" data-t="app" id="ya">▶ بتطبيق يوتيوب</div></div></div><div class="tm"></div><div class="sc"></div></div>
 <div id="yt"><p id="ytm"></p></div>
+<div class="f" id="fx" data-t="small">✕</div><div id="fb"><div class="o f" data-t="small">✕ رجوع للشاشة</div><div class="o f" data-t="pp"></div></div>
 <div class="s" id="d"><div class="sh"></div><div class="in" id="set"></div></div>
 <div id="ad"><p>حان الآن وقت أذان</p><h3></h3><h4></h4><h5>للإيقاف اضغط OK</h5></div>
 <div id="wel"></div>
@@ -90,7 +95,8 @@ var $=function(i){return document.getElementById(i)},Q=location.search;
 function each(s,f){var l=document.querySelectorAll(s),i;for(i=0;i<l.length;i++)f(l[i],i)}
 var LOG=[],off='لسا ما انحفظت بالتلفزيون';
 function log(m){LOG.push(m);if(LOG.length>40)LOG.shift();if(APP)console.log(m);if(location.port!=='8080')return;try{var x=new XMLHttpRequest();x.open('GET','log?'+encodeURIComponent(m),true);x.send()}catch(e){}}
-function ar(s){return String(s).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)})}
+/* every number on the screen passes here; 0-9 at his request */
+function ar(s){return String(s)}
 function p2(n){return (n<10?'0':'')+n}
 
 /* ---- choices, kept on the TV ---- */
@@ -118,19 +124,19 @@ YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["سورة تبارك", "yNZBoil_4IE", "q"],
 ["سورة الواقعة", "mMuT4OzcUjY", "q"]];
 var V=[
-['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد ٢٨'],['سبحان الله وبحمده، سبحان الله العظيم','من الأذكار · متفق عليه'],
-['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح ٥'],['«الكلمة الطيبة صدقة»','حديث شريف · متفق عليه'],
-['وَقُل رَّبِّ زِدْنِي عِلْمًا','طه ١١٤'],['لا حول ولا قوة إلا بالله','من الأذكار · متفق عليه'],
-['وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','الطلاق ٣'],['خير الكلام ما قلّ ودلّ','حكمة'],
-['إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','البقرة ١٥٣'],['«خيركم من تعلّم القرآن وعلّمه»','حديث شريف · رواه البخاري'],
-['فَاذْكُرُونِي أَذْكُرْكُمْ','البقرة ١٥٢'],['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير','من الأذكار · متفق عليه'],
-['لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ','إبراهيم ٧'],['من جدّ وجد، ومن زرع حصد','حكمة'],
-['ادْعُونِي أَسْتَجِبْ لَكُمْ','غافر ٦٠'],['اللهم صلِّ وسلّم على نبينا محمد','الصلاة على النبي ﷺ'],
-['وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ','الأعراف ١٥٦'],['«من لا يَرحم لا يُرحم»','حديث شريف · متفق عليه'],
-['وَقُولُوا لِلنَّاسِ حُسْنًا','البقرة ٨٣'],['أستغفر الله وأتوب إليه','من الأذكار'],
-['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','البقرة ٢٠١'],['في التأنّي السلامة، وفي العجلة الندامة','حكمة'],
-['لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ','الزمر ٥٣'],['«الدين النصيحة»','حديث شريف · رواه مسلم'],
-['وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ','الحديد ٤'],['الحمد لله رب العالمين','من الأذكار']];
+['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد 28'],['سبحان الله وبحمده، سبحان الله العظيم','من الأذكار · متفق عليه'],
+['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح 5'],['«الكلمة الطيبة صدقة»','حديث شريف · متفق عليه'],
+['وَقُل رَّبِّ زِدْنِي عِلْمًا','طه 114'],['لا حول ولا قوة إلا بالله','من الأذكار · متفق عليه'],
+['وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','الطلاق 3'],['خير الكلام ما قلّ ودلّ','حكمة'],
+['إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','البقرة 153'],['«خيركم من تعلّم القرآن وعلّمه»','حديث شريف · رواه البخاري'],
+['فَاذْكُرُونِي أَذْكُرْكُمْ','البقرة 152'],['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير','من الأذكار · متفق عليه'],
+['لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ','إبراهيم 7'],['من جدّ وجد، ومن زرع حصد','حكمة'],
+['ادْعُونِي أَسْتَجِبْ لَكُمْ','غافر 60'],['اللهم صلِّ وسلّم على نبينا محمد','الصلاة على النبي ﷺ'],
+['وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ','الأعراف 156'],['«من لا يَرحم لا يُرحم»','حديث شريف · متفق عليه'],
+['وَقُولُوا لِلنَّاسِ حُسْنًا','البقرة 83'],['أستغفر الله وأتوب إليه','من الأذكار'],
+['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','البقرة 201'],['في التأنّي السلامة، وفي العجلة الندامة','حكمة'],
+['لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ','الزمر 53'],['«الدين النصيحة»','حديث شريف · رواه مسلم'],
+['وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ','الحديد 4'],['الحمد لله رب العالمين','من الأذكار']];
 
 /* ---- time: always Riyadh (UTC+3), whatever the TV's zone. ?t=2026-12-24T17:09:50 fakes the clock ---- */
 var skew=0,ft=/[?&]t=([^&]+)/.exec(Q);if(ft)skew=Date.parse(ft[1]+'+03:00')-Date.now();
@@ -247,11 +253,18 @@ if(d.event==='onError'){log('tube error '+d.info);load(tfr._n+1)}
 if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number'){tpl=d.info.playerState;btn()}});
 /* the player must never swallow the remote's keys */
 window.addEventListener('blur',function(){setTimeout(function(){if(tfr&&document.activeElement===tfr){tfr.blur();window.focus()}},0)});
-function btn(){set('#pp',tpl===2?'▶ شغّل':'⏸ وقّف')}
-function tubeOpen(i){tube=i;$('yt').className='on';show('e');v.pause();set('#e .nw',YT[i][0]);load(0);btn();focus($('e').querySelector('[data-t="big"]'))}
-function tubeClose(){clearTimeout(tto);if(tfr)tfr.parentNode.removeChild(tfr);tfr=null;tube=null;$('yt').className='';show(lay);go();focus(document.querySelector('.s.on .f'))}
-function tubeAct(k){if(k==='x')tubeClose();else if(k==='big')$('yt').className='on big';else{cmd(tpl===2?'playVideo':'pauseVideo');tpl=tpl===2?1:2;btn()}}
-function tubeBack(){if($('yt').className==='on big')$('yt').className='on';else tubeClose()}
+function btn(){set('[data-t="pp"]',tpl===2?'▶ شغّل':'⏸ وقّف')}
+function big(){return / big/.test($('yt').className)}
+function ctl(){return $('e').querySelector('[data-t="big"]')}
+function tubeOpen(i){tube=i;$('yt').className='on';show('e');v.pause();set('#e .nw',YT[i][0]);load(0);btn();focus(ctl())}
+function tubeClose(){var i=tube;clearTimeout(tto);clearTimeout(bto);if(tfr)tfr.parentNode.removeChild(tfr);tfr=null;tube=null;$('yt').className='';show(lay);go();focus(document.querySelector('.s.on [data-y="'+i+'"]')||first1())}
+function tubeAct(k){if(k==='x')tubeClose();else if(k==='small')tubeBack();else if(k==='app')tubeApp();else if(k==='big')$('yt').className='on big';else{cmd(tpl===2?'playVideo':'pauseVideo');tpl=tpl===2?1:2;btn();if(big())bar()}}
+function tubeBack(){if(big()){clearTimeout(bto);$('yt').className='on';focus(ctl())}else tubeClose()}
+/* full screen: any key brings up a bar under the video, standing on the way back */
+var bto;function bar(){if(!/ bar/.test($('yt').className)){$('yt').className='on big bar';focus($('fb').querySelector('.f'))}clearTimeout(bto);bto=setTimeout(function(){if(big())$('yt').className='on big'},8000)}
+/* the YouTube app knows the account of the TV, so Premium has no ads there; the player in the page does not */
+function tubeApp(){var u=YT[tube][1].split(' ')[0],m=/list=(UU|PL)(.+)/.exec(u);tubeClose();location.href='https://www.youtube.com/'+(!m?'watch?v='+u:m[1]==='UU'?'channel/UC'+m[2]:'playlist?list=PL'+m[2])}
+if(!APP)$('ya').style.display='none';
 
 /* ---- a line for the family. The page's files are public, so the names are encrypted and open with a code typed once on the TV ---- */
 var FAM=[['أهلاً وسهلاً',''],['نوّرتوا البيت',''],['صباح الخير','am'],['مساء الخير','pm']],famOk=false,pad=null,padMsg='';
@@ -263,7 +276,7 @@ function greet(d){var H=d.getUTCHours(),t=H>=4&&H<12?'am':H>=16&&H<24?'pm':'',L=
 set('#wel',S.fam&&!open&&tube===null?L[Math.floor(d.getTime()/12e4)%L.length]:'');$('wel').className=lay}
 function digit(n){if(pad===null)return;if(n==='<'){pad=pad.slice(0,-1);padMsg='';build();return}if(n==='x'){pad=null;build();return}
 if(pad.length>=8)return;pad+=n;padMsg='';if(pad.length===8){var c=pad;padMsg='لحظة…';family(c,function(ok){if(ok){S.code=c;S.fam=true;pad=null;save()}else{pad='';padMsg='الرمز مو صحيح، جرّب مرة ثانية'}if(open)build()})}build()}
-function keypad(){var s='<div id="pad"><h1>رمز عبارات العيلة</h1><p>'+(ar(pad)+'––––––––'.slice(pad.length)).split('').join(' ')+'</p><em>'+(padMsg||'٨ أرقام، مرة وحدة بس')+'</em><div>',K='123456789<0x',i;
+function keypad(){var s='<div id="pad"><h1>رمز عبارات العيلة</h1><p>'+(ar(pad)+'––––––––'.slice(pad.length)).split('').join(' ')+'</p><em>'+(padMsg||'8 أرقام، مرة وحدة بس')+'</em><div>',K='123456789<0x',i;
 for(i=0;i<12;i++)s+='<div class="o f" data-k="n:'+(K.charAt(i)==='<'?'&lt;':K.charAt(i))+'">'+(i===9?'امسح':i===11?'رجوع':ar(K.charAt(i)))+'</div>';return s+'</div></div>'}
 function build(){if(pad!==null){var pk=cur&&cur.getAttribute('data-k');$('set').innerHTML=keypad();cur=null;var got=false;each('#set .f',function(e){if(e.getAttribute('data-k')===pk){focus(e);got=true}});if(!got)focus($('set').querySelector('.f'));return}
 var s='<div class="hd"><h1>الإعدادات</h1><span>'+off+' · Chrome '+((/Chrome\/(\d+)/.exec(navigator.userAgent)||[])[1]||'?')+' · الأسهم للتنقل، OK للاختيار</span></div>',i;
@@ -274,7 +287,7 @@ for(i=0;i<10;i++){if(i%2===0&&(i===0||AD[i][2]!==AD[i-1][2]))s+='<div class="l"'
 s+=opt('ad:'+AD[i][0],AD[i][1],!S.alt&&S.ad===AD[i][0],144+(i%2)*490,164+Math.floor(i/2)*90,476,playing===AD[i][0]?'⏸ وقّف':S.ad===AD[i][0]&&!S.alt?'▶ اسمع':'')}
 s+=opt('alt','الحرمان بالتناوب، كل يوم مؤذن',S.alt,144,614,966,S.alt?'شغّال':'مُطفأ');
 s+='<h2'+at(1168,104)+'>أذان الفجر <em>«الصلاة خير من النوم»</em></h2>'+opt('fajr','علي ملا · مكة',true,1168,164,552,playing===FAJR[0]?'⏸ وقّف':'▶ اسمع');
-s+='<h2'+at(1168,274)+'>الصوت</h2>'+opt('on','الأذان وقت الصلاة',S.on,1168,334,552,S.on?'شغّال':'مُطفأ')+opt('vol','علوّ الصوت',false,1168,424,552,ar(S.vol)+' من ١٠',0)+opt('try','جرّب الأذان',false,1168,514,246,'▶',0)+opt('tm','كل المواقيت',S.tm,1430,514,290,S.tm?'ظاهرة':'مخفية',0)+opt('fam','عبارات العيلة',famOk&&S.fam,1168,614,340,famOk?(S.fam?'شغّال':'مُطفأ'):'رمز',0)+opt('x','رجوع',false,1524,614,196,'',0);
+s+='<h2'+at(1168,274)+'>الصوت</h2>'+opt('on','الأذان وقت الصلاة',S.on,1168,334,552,S.on?'شغّال':'مُطفأ')+opt('vol','علوّ الصوت',false,1168,424,552,ar(S.vol)+' من 10',0)+opt('try','جرّب الأذان',false,1168,514,246,'▶',0)+opt('tm','كل المواقيت',S.tm,1430,514,290,S.tm?'ظاهرة':'مخفية',0)+opt('fam','عبارات العيلة',famOk&&S.fam,1168,614,340,famOk?(S.fam?'شغّال':'مُطفأ'):'رمز',0)+opt('x','رجوع',false,1524,614,196,'',0);
 function pic(k,l,u,sel,x){return '<div class="k f'+(sel?' sel':'')+'" data-k="'+k+'"'+at(x,774)+'><i style="background-image:url('+u+'.jpg)"></i>'+l+'</div>'}
 s+='<h2'+at(0,712)+'>شكل الشاشة</h2>'+pic('lay:auto','يتبدّل لحاله','18675776',S.lay==='auto',0)+pic('lay:a','هادئ','th-1',S.lay==='a',214)+pic('lay:b','لوحة جانبية','th-2',S.lay==='b',428)+pic('lay:c','مسار الشمس','th-3',S.lay==='c',642);
 s+='<h2'+at(882,712)+'>المناظر</h2>'+pic('sc:auto','حسب الوقت','15494310',S.sc==='auto',882)+pic('sc:falls','شلالات','12491438',S.sc==='falls',1096)+pic('sc:sea','بحر وبحيرات','20508053',S.sc==='sea',1310)+pic('sc:land','جبال وصحراء','19348572',S.sc==='land',1524);
@@ -299,17 +312,20 @@ save();build()}
 
 /* ---- remote: arrows + OK, or the TV browser's pointer ---- */
 var cur=null,hide;
+/* where the remote lands: the bottom strip, or the player's buttons */
+function first1(){return tube!==null&&!open?ctl():document.querySelector('.s.on .sc .f')||document.querySelector('.s.on .f')}
 function focus(e){if(cur)cur.className=cur.className.replace(' cur','');cur=e;if(e)e.className+=' cur';wake()}
 function wake(){document.body.className='show';clearTimeout(hide);hide=setTimeout(function(){document.body.className='';if(open&&!playing)close()},9e4)}
-function move(dx,dy){var l=document.querySelectorAll('.s.on .f'),i,best=null,bs=1e9;if(!cur||document.body.className!=='show'){focus(cur||l[0]);return}
+function move(dx,dy){var l=document.querySelectorAll(big()?'#fb .f':'.s.on .f'),i,best=null,bs=1e9;if(!cur||document.body.className!=='show'){focus(cur&&open?cur:first1());return}
 var a=cur.getBoundingClientRect(),ax=(a.left+a.right)/2,ay=(a.top+a.bottom)/2;
 for(i=0;i<l.length;i++){if(l[i]===cur)continue;var b=l[i].getBoundingClientRect(),x=(b.left+b.right)/2-ax,y=(b.top+b.bottom)/2-ay,al=dx?x*dx:y*dy,of=Math.abs(dx?y:x);
 if(al<8)continue;var sc=al+of*2.5;if(sc<bs){bs=sc;best=l[i]}}if(best)focus(best)}
 document.addEventListener('keydown',function(e){var k=e.keyCode,first=!touched;touch();
 if($('ad').className){e.preventDefault();if(!first)stop();return}
-if(tube!==null&&($('yt').className==='on big'||k===10009||k===27||k===8)){if(k===13||k===10009||k===27||k===8||k>=37&&k<=40){e.preventDefault();tubeBack()}return}
-if(k===37||k===38||k===39||k===40){e.preventDefault();if(!first)move(k===37?-1:k===39?1:0,k===38?-1:k===40?1:0);else focus(document.querySelector('.s.on .f'))}
-else if(k===13){e.preventDefault();if(first)focus(document.querySelector('.s.on .f'));else if(cur&&document.body.className==='show')act(cur);else move(0,0)}
+if(tube!==null&&!open){if(k===10009||k===27||k===8){e.preventDefault();tubeBack();return}
+if(big()&&(k===13||k>=37&&k<=40)){e.preventDefault();if(/ bar/.test($('yt').className)){bar();if(k===13)act(cur);else move(k===37?-1:k===39?1:0,0)}else bar();return}}
+if(k===37||k===38||k===39||k===40){e.preventDefault();if(!first)move(k===37?-1:k===39?1:0,k===38?-1:k===40?1:0);else focus(first1())}
+else if(k===13){e.preventDefault();if(first)focus(first1());else if(cur&&document.body.className==='show')act(cur);else move(0,0)}
 else if(k>=48&&k<=57&&pad!==null)digit(String(k-48));
 else if((k===10009||k===27||k===8)&&open){e.preventDefault();close()}});
 document.addEventListener('click',function(e){var first=!touched;touch();var t=e.target;while(t&&t.nodeType===1&&!/(^| )f( |$)/.test(t.className))t=t.parentNode;if(!first&&t&&t.nodeType===1){focus(t);act(t)}});
