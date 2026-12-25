@@ -82,7 +82,7 @@ html,body{height:100%;overflow:hidden;background:#1d3f49;color:#fff;font-family:
 .k{width:196px;font-size:28px;text-align:center;border-radius:16px;padding-bottom:6px}.k i{display:block;height:109px;border-radius:14px;background-size:cover;background-position:center;margin-bottom:8px}.k.sel{color:#FFD98A;font-weight:600}.k.sel i{box-shadow:0 0 0 5px #FFD98A}
 /* adhan */
 #ad{display:none;position:absolute;top:0;left:0;width:1920px;height:1080px;text-align:center;background:rgba(5,22,30,.45)}#ad.on{display:block}.pr .s,.pr #snd,.pr #wel,.pr #yt{visibility:hidden}
-#ad p{font-size:60px;margin-top:270px}#ad h3{font-size:210px;font-weight:600;line-height:1.35;color:#FFD98A}#ad.du p{margin-top:190px;font-size:44px}#ad.du h3{font-size:68px;line-height:1.75;width:1500px;margin:40px auto 30px;font-weight:400}#ad.go h3{font-size:120px;line-height:1.5}#ad.go h4{font-size:52px}#ad h4{font-size:44px;font-weight:400}#ad h5{font-size:32px;font-weight:400;position:absolute;bottom:70px;left:0;right:0}
+#ad p{font-size:60px;margin-top:270px}#ad h3{font-size:210px;font-weight:600;line-height:1.35;color:#FFD98A}#ad.du p{margin-top:190px;font-size:44px}#ad.du h3{font-size:68px;line-height:1.75;width:1500px;margin:40px auto 30px;font-weight:400}#ad.go h3{font-size:120px;line-height:1.5}#ad.go h4{font-size:52px}#ad.ct h3{font-size:210px;line-height:1.35}#ad h4{font-size:44px;font-weight:400}#ad h5{font-size:32px;font-weight:400;position:absolute;bottom:70px;left:0;right:0}
 #snd{display:none;position:absolute;left:530px;width:620px;top:22px;height:68px;line-height:68px;border-radius:34px;text-align:center;font-size:30px;font-weight:600;background:#FFD98A;color:#14242b;cursor:pointer}#snd.on{display:block}
 </style></head><body>
 <div id="bg"></div><video id="v" muted autoplay playsinline loop></video><div id="dim"></div>
@@ -188,7 +188,7 @@ if(n===5){next=0;wait=1440-m+pray(new Date(d.getTime()+864e5))[0][1]}else{next=n
 var W=left(wait),nm=F[next][0],line=nm+(S.pt?'':' '+hm(F[next][1]))+' · '+(wait?'بعد ':'')+'<b class="g">'+W+'</b>',q=iqama(d,m,F),mark=q?q[0]:next;
 for(i=0;i<5;i++)t+='<div'+(i===mark?' class="n"':'')+'>'+F[i][0]+'<b>'+hm(F[i][1])+'</b></div>';
 set('.pt',S.pt?t:'');document.documentElement.className='nt'+timed(m,P,d.getUTCDay()===5)+(q?' iq':'');
-set('.nx',q?q[1]:line);if(aft==='go')set('#ad h4',q?q[1]:'');
+set('.nx',q?q[1]:line);if(aft==='go')count(q);
 var v=V[Math.floor((d.getTime()/6e4)/5)%V.length];set('.v',v[0]+'<small>'+v[1]+'</small>');
 var ph=phase(m,P),L=pickLay(ph);if(L!==lay){lay=L;if(!open&&tube===null)show(L)}
 $('dim').style.opacity=ph==='night'?.38:0;
@@ -201,8 +201,8 @@ greet(d)}
 /* minutes from the adhan to the iqama: Fajr, Dhuhr, Asr, Maghrib, Isha. On Friday the sermon starts with the noon adhan, so nothing is counted */
 var IQ=[25,20,20,15,20],aft='';
 function iqama(d,m,F){var i=4;while(i>=0&&F[i][1]>m)i--;if(i<0||i===1&&d.getUTCDay()===5)return null;
-var s=(F[i][1]+IQ[i]-m)*60-d.getUTCSeconds();if(s>0)return [i,'باقي على إقامة '+F[i][0]+' <b class="g">'+ar(p2(Math.floor(s/60))+':'+p2(s%60))+'</b>'];
-return s>-300?[i,'<b class="g">أقيمت صلاة '+F[i][0]+'</b>']:null}
+var s=(F[i][1]+IQ[i]-m)*60-d.getUTCSeconds(),c=ar(p2(Math.floor(s/60))+':'+p2(s%60));if(s>0)return [i,'باقي على إقامة '+F[i][0]+' <b class="g">'+c+'</b>',s,F[i][0],c];
+return s>-300?[i,'<b class="g">أقيمت صلاة '+F[i][0]+'</b>',s,F[i][0]]:null}
 function show(id){each('.s',function(e){e.className=e.id===id?'s on':'s'});cur=null;each('.f',function(e){e.className=e.className.replace(' cur','')})}
 
 /* ---- moving nature: a still picture sits behind the video, so it is never black ---- */
@@ -228,13 +228,25 @@ function play(x,why,cb){if(tube!==null&&tpl!==2&&!held){held=true;cmd('pauseVide
 var p=au.play();function bad(e){if(e&&e.name==='AbortError')return;log(why+' BLOCKED '+(e&&e.name)+' touched='+touched);playing='';if(cb)cb();sound()}
 if(p&&p.then)p.then(function(){log(why+' PLAYED '+x[0]+' touched='+touched)},bad);else setTimeout(function(){if(au.paused)bad();else log(why+' PLAYED '+x[0])},3000)}
 function stop(){au.pause();playing='';aft='';$('ad').className='';$('stage').className='';if(open)build();if(held){held=false;if(tube!==null)cmd('playVideo')}}
-au.addEventListener('ended',function(){if(!aft)stop();else if(aft==='adhan')after();else setTimeout(function(){if(aft==='go')stop()},12e3)});
+au.addEventListener('ended',function(){if(!aft)stop();else if(aft==='adhan')after();else{playing='';call()}});
+/* The TV can cut a sound without ever saying that it ended (the Isha screen once stayed for hours), so the clock decides here, every second:
+   the adhan gives way when its sound stands still for 25 seconds or after 6 minutes, the supplication after 45 seconds, and what a sleeping TV left behind is closed */
+var aftT=0,auT=0,auP=-1;
+function phaseTo(a){aft=a;aftT=auT=Date.now();auP=-1}
+function watch(){var t=Date.now(),e=t-aftT;if(au.currentTime!==auP){auP=au.currentTime;auT=t}
+if(!aft){if(playing&&au.paused&&t-auT>25e3)stop();return}
+if(aft!=='go'&&e>6e5)stop();else if(aft==='adhan'){if(e>36e4||t-auT>25e3)after();else if(au.paused&&playing&&t-auT>8e3&&t-auT<9500){var p=au.play();if(p&&p['catch'])p['catch'](function(){})}}
+else if(aft==='dua'&&e>45e3)call()}
+/* the call to prayer in congregation, then the time left to the iqama, then home. A film or recitation that was open goes on instead */
+function call(){if(aft!=='go'){phaseTo('go');$('ad').className='on go'}draw()}
+function count(q){var e=Date.now()-aftT,n=q&&q[2]>0;if(e>12e3&&(!q||q[2]<-30||tube!==null)){stop();return}
+$('ad').className='on go'+(n?' ct':'');set('#ad p',n?'باقي على إقامة '+q[3]:'حيّ على الصلاة');set('#ad h3',n?q[4]:q?'أقيمت صلاة '+q[3]:'هيّا إلى صلاة الجماعة');set('#ad h4',n?'هيّا إلى صلاة الجماعة':'');set('#ad h5','للرجوع للشاشة اضغط OK')}
 /* when the adhan ends: the supplication (Bukhari 614), then the call to pray in congregation. Both are in one file; the words change at second 16 */
-function after(){aft='dua';$('ad').className='on du';set('#ad p','دعاء بعد الأذان');set('#ad h3','اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ');set('#ad h4','رواه البخاري');
-play(['after-adhan'],'after',function(){setTimeout(stop,2e4)})}
-au.addEventListener('timeupdate',function(){if(aft==='dua'&&playing==='after-adhan'&&au.currentTime>CALL){aft='go';$('ad').className='on go';set('#ad p','حيّ على الصلاة');set('#ad h3','هيّا إلى صلاة الجماعة');draw()}});
-function adhan(name){var x=voice(name);if(open)close();if(tube!==null)yc('on');aft='adhan';set('#ad p','حان الآن وقت أذان');set('#ad h3',name);set('#ad h4','بصوت '+x[1]+' · '+x[2]);$('ad').className='on';$('stage').className='pr';
-play(x,'adhan '+name,function(){setTimeout(stop,6e4)})}
+function after(){phaseTo('dua');$('ad').className='on du';set('#ad p','دعاء بعد الأذان');set('#ad h3','اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ');set('#ad h4','رواه البخاري');
+play(['after-adhan'],'after')}
+au.addEventListener('timeupdate',function(){if(aft==='dua'&&playing==='after-adhan'&&au.currentTime>CALL)call()});
+function adhan(name){var x=voice(name);if(open)close();if(tube!==null)yc('on');phaseTo('adhan');set('#ad h5','للإيقاف اضغط OK');set('#ad p','حان الآن وقت أذان');set('#ad h3',name);set('#ad h4','بصوت '+x[1]+' · '+x[2]);$('ad').className='on';$('stage').className='pr';
+play(x,'adhan '+name)}
 $('ad').addEventListener('click',function(e){e.stopPropagation();stop()});
 /* a newer version is saved on the TV and waits for one press */
 var fresh=false;
@@ -413,8 +425,8 @@ function fit(){var w=innerWidth,h=innerHeight,k=Math.min(w/1920,h/1080),s=$('sta
 addEventListener('resize',fit);fit();
 document.addEventListener('visibilitychange',function(){log('visibility '+document.visibilityState);if(document.visibilityState==='visible'){if(tube===null)go();if(touched)awake()}});
 window.tvBack=function(){if($('ad').className){stop();return true}if(open){close();return true}if(tube!==null){tubeBack();return true}return false};
-window.tvUpdate=function(){var t=setInterval(function(){if(!playing&&!open&&tube===null){clearInterval(t);location.reload()}},5000)};
-var t0=Date.now(),last=t0,n=0;setInterval(function(){var t=Date.now();if(t-last>20000)log('gap '+Math.round((t-last)/1000)+'s');last=t;draw();if(tube===null&&v.paused&&v.src&&document.visibilityState!=='hidden')go();if(++n%60===0)log('alive '+Math.round((t-t0)/1000)+'s video='+(v.paused?'paused':'playing'))},1000);
+window.tvUpdate=function(){var t=setInterval(function(){if(!playing&&!aft&&!open&&tube===null){clearInterval(t);location.reload()}},5000)};
+var t0=Date.now(),last=t0,n=0;setInterval(function(){var t=Date.now();if(t-last>20000)log('gap '+Math.round((t-last)/1000)+'s');last=t;watch();draw();if(tube===null&&v.paused&&v.src&&document.visibilityState!=='hidden')go();if(++n%60===0)log('alive '+Math.round((t-t0)/1000)+'s video='+(v.paused?'paused':'playing'))},1000);
 draw();if(S.code)family(S.code,function(ok){log('family '+ok)});sound();log('open '+innerWidth+'x'+innerHeight+' dpr='+(window.devicePixelRatio||1)+' '+navigator.userAgent);
 })();
 </script></body></html>
