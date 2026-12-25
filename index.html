@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شاشة البيت</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شاشة العيلة</title>
 <meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
 <style>
 @font-face{font-family:P;font-weight:300;src:url(a300.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFF}
@@ -118,7 +118,7 @@ var AD=[['makkah-ali-mulla','علي ملا','مكة'],['makkah-farouq-hadrawi','
 var FAJR=['fajr-makkah-ali-mulla','علي ملا','مكة'];
 var DAY=['18675776','12491438','20508053','19177707','1474751','19348572','13044077','19321396'],EVE=['15494310','16473467','20486048'];
 var SC={auto:0,falls:['12491438','1474751'],sea:['20508053','18675776','13044077'],land:['19348572','19177707','19321396']};
-var /* 0-8 and 16 are always shown; 9-11 from Fajr to Dhuhr; 12-15 from Maghrib to Fajr. Second column: YouTube embed, then fallbacks; q + number = the recitation of that surah, q0 = the whole Quran from where it stopped; UULF = the long videos of a channel without its Shorts; m: + names = our own clips, kept on the TV (Shorts said "unavailable" inside the TV's player), fifth column = the channel for the YouTube app; empty = the tile opens the site in the fourth column */
+var /* 0-8 and 16 are always shown; 9-11 from Fajr to Dhuhr; 12-15 from Maghrib to Fajr; 17 on Fridays from Fajr to Maghrib. Second column: YouTube embed, then fallbacks; q + number = the recitation of that surah, q0 = the whole Quran from where it stopped; UULF = the long videos of a channel without its Shorts; m: + names = our own clips, kept on the TV (Shorts said "unavailable" inside the TV's player), fifth column = the channel for the YouTube app; empty = the tile opens the site in the fourth column */
 YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["الحرم النبوي", "lsOqkXH9reI live_stream?channel=UCROKYPep-UuODNwyipe6JMw", "n"],
 ["القرآن الكريم", "q0", "q"],
@@ -135,7 +135,8 @@ YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["سورة الواقعة", "q56", "q"],
 ["سورة تبارك", "q67", "q"],
 ["سورة الدخان", "q44", "q"],
-["موقع المصمم", "", 4, "https://www.designer-choices.com/ar"]];
+["موقع المصمم", "", 4, "https://www.designer-choices.com/ar"],
+["سورة الكهف", "q18", "q"]];
 /* the order of the bottom row. The two of Designer Choices stand side by side: YouTube, then the website */
 var ROW=[0,1,2,3,4,5,16,6,7,8];
 var V=[
@@ -185,7 +186,7 @@ var F=[P[0],P[2],P[3],P[4],P[5]];while(n<5&&F[n][1]<m)n++;
 if(n===5){next=0;wait=1440-m+pray(new Date(d.getTime()+864e5))[0][1]}else{next=n;wait=F[n][1]-m}
 var W=left(wait),nm=F[next][0],line=nm+(S.pt?'':' '+hm(F[next][1]))+' · '+(wait?'بعد ':'')+'<b class="g">'+W+'</b>',q=iqama(d,m,F),mark=q?q[0]:next;
 for(i=0;i<5;i++)t+='<div'+(i===mark?' class="n"':'')+'>'+F[i][0]+'<b>'+hm(F[i][1])+'</b></div>';
-set('.pt',S.pt?t:'');document.documentElement.className='nt'+timed(m,P)+(q?' iq':'');
+set('.pt',S.pt?t:'');document.documentElement.className='nt'+timed(m,P,d.getUTCDay()===5)+(q?' iq':'');
 set('.nx',q?q[1]:line);if(aft==='go')set('#ad h4',q?q[1]:'');
 var v=V[Math.floor((d.getTime()/6e4)/5)%V.length];set('.v',v[0]+'<small>'+v[1]+'</small>');
 var ph=phase(m,P),L=pickLay(ph);if(L!==lay){lay=L;if(!open&&tube===null)show(L)}
@@ -254,7 +255,7 @@ BG={k:'#CFE3E8',n:'#CFE3E8',q:'#0E6B57',am:'#2F7EA8',pm:'#2B3A67',s:'#33505a'};
 function ico(x){return typeof x==='number'?'<i style="background-image:url(ch-'+x+'.jpg)"></i>':'<i style="background-color:'+BG[x]+'"><svg viewBox="0 0 64 64">'+IC[x]+'</svg></i>'}
 function tiles(pl){var s='',i,r;for(r=0;r<ROW.length;r++){i=ROW[r];s+='<div class="tl f" data-y="'+i+'">'+ico(YT[i][2])+(i===5?'<u class="yt"></u>':YT[i][1]?'':'<u class="web"></u>')+YT[i][0]+'</div>'}return s+(pl?'':'<div class="tl f" data-s="1">'+ico('s')+'الإعدادات</div>')}
 each('.sc',function(e){e.innerHTML=tiles(e.parentNode.id==='e')});
-function timed(m,P){var a=m>=P[0][1]&&m<P[2][1]?9:m>=P[4][1]||m<P[0][1]?12:0,z=a===9?12:16,s='';if(a)for(;a<z;a++)s+='<div class="tt f" data-y="'+a+'">'+ico(YT[a][2])+YT[a][0]+'</div>';
+function timed(m,P,fri){var L=m>=P[0][1]&&m<P[2][1]?[9,10,11]:m>=P[4][1]||m<P[0][1]?[12,13,14,15]:[],s='',i;if(fri&&m>=P[0][1]&&m<P[4][1])L.unshift(17);for(i=0;i<L.length;i++)s+='<div class="tt f" data-y="'+L[i]+'">'+ico(YT[L[i]][2])+YT[L[i]][0]+'</div>';
 if($('e').querySelector('.tm')._h!==s){var k=cur&&cur.parentNode.className==='tm';set('.tm',s);if(k)cur=null}return s?' hs':''}
 
 /* ---- YouTube inside the screen: the video on the right, clock and dates on the left ---- */
