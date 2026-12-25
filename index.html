@@ -30,7 +30,7 @@ html,body{height:100%;overflow:hidden;background:#1d3f49;color:#fff;font-family:
 /* youtube inside */
 #e .sh{background:rgba(6,20,28,.72)}#e .sd{position:absolute;left:60px;top:56px;width:370px;bottom:56px;text-align:center}#e .ck{font-size:128px;line-height:1.15}#e .d{font-size:23px;line-height:1.5}#e .rm{font-size:22px;margin-top:12px}#e .nx{font-size:24px;line-height:1.5;margin-top:22px;padding-top:20px;border-top:2px solid rgba(255,255,255,.25)}
 #e .bt{position:absolute;left:0;right:0;bottom:0}#e .bt h3{font-size:30px;margin-bottom:16px;color:#FFE3A6}#e .bt .o{position:static;justify-content:center;margin-top:10px}#e .bt .o,#fb .o{height:58px;font-size:26px;border-radius:16px}
-#e .sc,#e .tm{right:60px;width:1400px;justify-content:center}#e .sc{position:absolute;bottom:56px}#e .tm{bottom:160px}
+#e .sc,#e .tm{right:60px;width:1400px;justify-content:center}#e .sc{position:absolute;bottom:56px}#e .sc .tl{width:110px}#e .tm{bottom:160px}
 #yt{display:none;position:absolute;right:60px;top:56px;width:1400px;height:788px;background:#000;border-radius:18px;overflow:hidden}#yt.on{display:block}#yt.big{right:0;top:0;width:1920px;height:1080px;border-radius:0;z-index:5}#yt.bar{height:980px}
 #fx,#fb{display:none;position:absolute;z-index:6}#yt.big~#fx{display:block;left:36px;top:36px;width:84px;height:84px;line-height:84px;border-radius:50%;text-align:center;font-size:44px;background:rgba(10,25,32,.6);opacity:.7}#yt.bar~#fx{display:none}
 #yt.bar~#fb{display:flex;left:0;right:0;bottom:0;height:100px;align-items:center;justify-content:center;background:#0a1920}#fb .o{position:static;margin:0 14px;min-width:260px;justify-content:center}.pr #fx,.pr #fb{visibility:hidden}
@@ -57,7 +57,7 @@ html,body{height:100%;overflow:hidden;background:#1d3f49;color:#fff;font-family:
 #a .ck{font-size:200px;margin-top:-6px;text-align:right}#a .d{font-size:25px;margin-top:14px}
 #a .rm{font-size:23px;margin-top:14px;text-shadow:0 2px 16px rgba(0,25,35,.75)}
 #a .v{position:absolute;right:0;top:560px;width:1500px;font-size:44px;line-height:1.6;text-shadow:0 2px 14px rgba(0,25,35,.7)}.v small{display:block;font-size:25px}
-#a .pr{position:absolute;bottom:0;left:0}#a .nx{font-size:26px;margin-bottom:10px;text-align:center}
+#a .pr{position:absolute;bottom:112px;left:0}#a .nx{font-size:26px;margin-bottom:10px;text-align:center}
 #a .sc{position:absolute;bottom:0;right:0;left:0}
 /* 2 panel */
 #b .pn{position:absolute;top:54px;bottom:54px;right:96px;width:660px;border-radius:40px;background:rgba(250,252,250,.96);color:#12302b;padding:44px 48px}
@@ -118,7 +118,7 @@ var AD=[['makkah-ali-mulla','علي ملا','مكة'],['makkah-farouq-hadrawi','
 var FAJR=['fajr-makkah-ali-mulla','علي ملا','مكة'];
 var DAY=['18675776','12491438','20508053','19177707','1474751','19348572','13044077','19321396'],EVE=['15494310','16473467','20486048'];
 var SC={auto:0,falls:['12491438','1474751'],sea:['20508053','18675776','13044077'],land:['19348572','19177707','19321396']};
-var /* 0-8 and 16 are always shown; 9-11 from Fajr to Dhuhr; 12-15 from Maghrib to Fajr; 17 on Fridays from Fajr to Maghrib. Second column: YouTube embed, then fallbacks; q + number = the recitation of that surah, q0 = the whole Quran from where it stopped; UULF = the long videos of a channel without its Shorts; m: + names = our own clips, kept on the TV (Shorts said "unavailable" inside the TV's player), fifth column = the channel for the YouTube app; empty = the tile opens the site in the fourth column */
+var /* 0-8 and 16 are always shown; 9-11 from Fajr to Dhuhr; 12-15 from Maghrib to Fajr; 17 on Fridays from Fajr to Maghrib, and it starts by itself when the morning adhkar end; 18 opens the YouTube app itself. Second column: YouTube embed, then fallbacks; q + number = the recitation of that surah, q0 = the whole Quran from where it stopped; UULF = the long videos of a channel without its Shorts; m: + names = our own clips, kept on the TV (Shorts said "unavailable" inside the TV's player), fifth column = the channel for the YouTube app; empty = the tile opens the site in the fourth column */
 YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["الحرم النبوي", "lsOqkXH9reI live_stream?channel=UCROKYPep-UuODNwyipe6JMw", "n"],
 ["القرآن الكريم", "q0", "q"],
@@ -136,9 +136,10 @@ YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["سورة تبارك", "q67", "q"],
 ["سورة الدخان", "q44", "q"],
 ["موقع المصمم", "", 4, "https://www.designer-choices.com/ar"],
-["سورة الكهف", "q18", "q"]];
+["سورة الكهف", "q18", "q"],
+["بحث يوتيوب", "", "y", "https://www.youtube.com/"]];
 /* the order of the bottom row. The two of Designer Choices stand side by side: YouTube, then the website */
-var ROW=[0,1,2,3,4,5,16,6,7,8];
+var ROW=[18,0,1,2,3,4,5,16,6,7,8];
 var V=[
 ['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد ٢٨'],['سبحان الله وبحمده، سبحان الله العظيم','من الأذكار · متفق عليه'],
 ['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح ٥'],['«الكلمة الطيبة صدقة»','حديث شريف · متفق عليه'],
@@ -246,16 +247,17 @@ awake()}
 function awake(){if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(function(){log('wakelock ok')},function(e){log('wakelock '+e.name)});else log('wakelock none')}
 
 /* ---- shortcuts and settings ---- */
-var IC={k:'<path d="M10 20h44v35H10z" fill="#000"/><path d="M10 20l5-6h34l5 6z" fill="#2a2a2a"/><path d="M10 27h44v5H10z" fill="#E9BE62"/><path d="M36 39h9v16h-9z" fill="#E9BE62"/>',
+var IC={y:'<rect x="9" y="17" width="46" height="31" rx="9" fill="#FF0000"/><path d="M27 25.500v14l12-7z" fill="#fff"/>',k:'<path d="M10 20h44v35H10z" fill="#000"/><path d="M10 20l5-6h34l5 6z" fill="#2a2a2a"/><path d="M10 27h44v5H10z" fill="#E9BE62"/><path d="M36 39h9v16h-9z" fill="#E9BE62"/>',
 n:'<path d="M20 40c-3-15 6-20 12-24 6 4 15 9 12 24z" fill="#1E8A5F"/><path d="M32 16v-7" stroke="#E9BE62" stroke-width="3"/><path d="M17 40h30v13H17z" fill="#F4EFE2"/>',
 q:'<path d="M32 21c-6-4-13-4-19-2v28c6-2 13-2 19 2 6-4 13-4 19-2V19c-6-2-13-2-19 2z" fill="#F4EFE2"/><path d="M32 21v28M18 27l9 1M18 34l9 1M46 27l-9 1M46 34l-9 1" stroke="#0E6B57" stroke-width="2.5"/>',
 am:'<circle cx="32" cy="32" r="11" fill="#FFD98A"/><path d="M32 10v7M32 47v7M10 32h7M47 32h7M16 16l5 5M43 43l5 5M48 16l-5 5M21 43l-5 5" stroke="#FFD98A" stroke-width="4" stroke-linecap="round"/>',pm:'<path d="M40 14a19 19 0 100 36 22 22 0 010-36z" fill="#FFE9B8"/>',
 s:'<path d="M32 23a9 9 0 100 18 9 9 0 000-18z" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 12v7M32 45v7M12 32h7M45 32h7M18 18l5 5M41 41l5 5M46 18l-5 5M23 41l-5 5" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'},
-BG={k:'#CFE3E8',n:'#CFE3E8',q:'#0E6B57',am:'#2F7EA8',pm:'#2B3A67',s:'#33505a'};
+BG={k:'#CFE3E8',n:'#CFE3E8',q:'#0E6B57',am:'#2F7EA8',pm:'#2B3A67',s:'#33505a',y:'#fff'};
 function ico(x){return typeof x==='number'?'<i style="background-image:url(ch-'+x+'.jpg)"></i>':'<i style="background-color:'+BG[x]+'"><svg viewBox="0 0 64 64">'+IC[x]+'</svg></i>'}
-function tiles(pl){var s='',i,r;for(r=0;r<ROW.length;r++){i=ROW[r];s+='<div class="tl f" data-y="'+i+'">'+ico(YT[i][2])+(i===5?'<u class="yt"></u>':YT[i][1]?'':'<u class="web"></u>')+YT[i][0]+'</div>'}return s+(pl?'':'<div class="tl f" data-s="1">'+ico('s')+'الإعدادات</div>')}
+function tiles(pl){var s='',i,r;for(r=0;r<ROW.length;r++){i=ROW[r];s+='<div class="tl f" data-y="'+i+'">'+ico(YT[i][2])+(i===5?'<u class="yt"></u>':YT[i][1]||i===18?'':'<u class="web"></u>')+YT[i][0]+'</div>'}return s+(pl?'':'<div class="tl f" data-s="1">'+ico('s')+'الإعدادات</div>')}
 each('.sc',function(e){e.innerHTML=tiles(e.parentNode.id==='e')});
-function timed(m,P,fri){var L=m>=P[0][1]&&m<P[2][1]?[9,10,11]:m>=P[4][1]||m<P[0][1]?[12,13,14,15]:[],s='',i;if(fri&&m>=P[0][1]&&m<P[4][1])L.unshift(17);for(i=0;i<L.length;i++)s+='<div class="tt f" data-y="'+L[i]+'">'+ico(YT[L[i]][2])+YT[L[i]][0]+'</div>';
+var kahf=false;
+function timed(m,P,fri){var L=m>=P[0][1]&&m<P[2][1]?[9,10,11]:m>=P[4][1]||m<P[0][1]?[12,13,14,15]:[],s='',i;kahf=fri&&m>=P[0][1]&&m<P[4][1];if(kahf)L.splice(1,0,17);for(i=0;i<L.length;i++)s+='<div class="tt f" data-y="'+L[i]+'">'+ico(YT[L[i]][2])+YT[L[i]][0]+'</div>';
 if($('e').querySelector('.tm')._h!==s){var k=cur&&cur.parentNode.className==='tm';set('.tm',s);if(k)cur=null}return s?' hs':''}
 
 /* ---- YouTube inside the screen: the video on the right, clock and dates on the left ---- */
@@ -278,7 +280,7 @@ $('yt').appendChild(f);tfr=f;tto=setTimeout(function(){if(!tready&&tfr===f){$('y
 window.addEventListener('message',function(e){if(!tfr||e.source!==tfr.contentWindow)return;var d;try{d=JSON.parse(e.data)}catch(x){return}
 if(!tready&&d.event){tready=true;log('tube ready '+YT[tube][0]);nocc()}
 if(d.event==='onError'){log('tube error '+d.info);terr=d.info;load(tfr._n+1)}
-if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number'){if(d.info.playerState===-1)cc=0;if(d.info.playerState===1&&!cc){cc=1;for(var i=0;i<3;i++)setTimeout(nocc,i*1500)}tpl=d.info.playerState;btn()}});
+if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number'){if(d.info.playerState===-1)cc=0;if(d.info.playerState===1&&!cc){cc=1;for(var i=0;i<3;i++)setTimeout(nocc,i*1500)}tpl=d.info.playerState;btn();if(tpl===0&&cc&&tube===9&&kahf){var w=big();tubeOpen(17);if(w)yc('on big')}}});
 /* no automatic captions over the picture: the player has no setting for "off", so the module is unloaded each time a clip starts */
 function nocc(){cmd('setOption',['captions','track',{}]);cmd('unloadModule',['captions']);cmd('unloadModule',['cc'])}
 /* the player must never swallow the remote's keys */
