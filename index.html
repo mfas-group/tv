@@ -66,7 +66,7 @@ html,body{height:100%;overflow:hidden;background:#1d3f49;color:#fff;font-family:
 #b .nx{font-size:26px;text-align:center;margin:22px 0 12px;padding:12px;border-radius:16px;background:#0E6B57;color:#fff}#b .pt .n{color:#0E6B57}#b .rm{position:absolute;left:48px;right:48px;bottom:24px;font-size:23px;text-align:center;border-top:2px solid #cfdcd7;padding-top:20px}
 #b .v{position:absolute;left:96px;width:1010px;bottom:284px;font-size:42px;line-height:1.6;text-align:center;text-shadow:0 2px 14px rgba(0,30,25,.95),0 0 50px rgba(0,30,25,.8)}
 #b .sh{background:linear-gradient(0deg,rgba(0,35,30,.8),rgba(0,35,30,0) 50%)}
-#b .sc{position:absolute;left:96px;width:1010px;bottom:54px;justify-content:center;flex-wrap:wrap;padding:0 100px;box-sizing:border-box}#b .tl{margin:10px 4px 0}
+#b .sc{position:absolute;left:96px;width:1010px;bottom:54px;justify-content:center;flex-wrap:wrap;padding:0 40px;box-sizing:border-box}#b .tl{margin:10px 4px 0}
 /* 3 centre */
 #c .sh{background:linear-gradient(0deg,rgba(6,14,24,.85),rgba(6,14,24,.45) 55%,rgba(6,14,24,.45))}
 #c .top{font-size:24px;height:62px;line-height:35px}#c .rm{margin-top:12px;font-size:23px}#c .top span{display:block}#c .ck{font-size:190px;text-align:center;margin-top:8px}
@@ -125,7 +125,7 @@ var AD=[['makkah-ali-mulla','علي ملا','مكة'],['makkah-farouq-hadrawi','
 var FAJR=['fajr-makkah-ali-mulla','علي ملا','مكة'];
 var DAY=['18675776','12491438','20508053','19177707','1474751','19348572','13044077','19321396'],EVE=['15494310','16473467','20486048'];
 var SC={auto:0,falls:['12491438','1474751'],sea:['20508053','18675776','13044077'],land:['19348572','19177707','19321396']};
-var /* 0-8 and 16 are always shown; 9-11 from Fajr to Dhuhr; 12-15 from Maghrib to Fajr; 17 on Fridays from Fajr to Maghrib, and it starts by itself when the morning adhkar end; 18 opens the YouTube app itself. Second column: YouTube embed, then fallbacks; q + number = the recitation of that surah, q0 = the whole Quran from where it stopped; UULF = the long videos of a channel without its Shorts; m: + names = our own clips, kept on the TV (Shorts said "unavailable" inside the TV's player), fifth column = the channel for the YouTube app; empty = the tile opens the site in the fourth column */
+var /* 0-8 and 16 are always shown; 9-11 from Fajr to Dhuhr; 12-15 from Maghrib to Fajr; 17 on Fridays from Fajr to Maghrib, and it starts by itself when the morning adhkar end; 18 opens the YouTube app itself; 19 opens the index of the surahs. Second column: YouTube embed, then fallbacks; q + number = the recitation of that surah, q0 = the whole Quran from where it stopped; UULF = the long videos of a channel without its Shorts; m: + names = our own clips, kept on the TV (Shorts said "unavailable" inside the TV's player), fifth column = the channel for the YouTube app; empty = the tile opens the site in the fourth column */
 YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["الحرم النبوي", "lsOqkXH9reI live_stream?channel=UCROKYPep-UuODNwyipe6JMw", "n"],
 ["القرآن الكريم", "q0", "q"],
@@ -144,9 +144,10 @@ YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["سورة الدخان", "q44", "q"],
 ["موقع المصمم", "", 4, "https://www.designer-choices.com/ar"],
 ["سورة الكهف", "q18", "q"],
-["بحث يوتيوب", "", "y", "https://www.youtube.com/"]];
+["بحث يوتيوب", "", "y", "https://www.youtube.com/"],
+["فهرس المصحف", "ix", "ix"]];
 /* the order of the bottom row. The two of Designer Choices stand side by side: YouTube, then the website */
-var ROW=[18,0,1,2,3,4,5,16,6,7,8];
+var ROW=[18,0,1,2,19,3,4,5,16,6,7,8];
 var V=[
 ['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد ٢٨'],['سبحان الله وبحمده، سبحان الله العظيم','من الأذكار · متفق عليه'],
 ['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح ٥'],['«الكلمة الطيبة صدقة»','حديث شريف · متفق عليه'],
@@ -267,12 +268,12 @@ awake()}
 function awake(){if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(function(){log('wakelock ok')},function(e){log('wakelock '+e.name)});else log('wakelock none')}
 
 /* ---- shortcuts and settings ---- */
-var IC={y:'<rect x="9" y="17" width="46" height="31" rx="9" fill="#FF0000"/><path d="M27 25.500v14l12-7z" fill="#fff"/>',k:'<path d="M10 20h44v35H10z" fill="#000"/><path d="M10 20l5-6h34l5 6z" fill="#2a2a2a"/><path d="M10 27h44v5H10z" fill="#E9BE62"/><path d="M36 39h9v16h-9z" fill="#E9BE62"/>',
+var IC={ix:'<path d="M12 15h11v11H12zM26.500 15h11v11h-11zM41 15h11v11H41zM12 28.500h11v11H12zM41 28.500h11v11H41zM12 42h11v11H12zM26.500 42h11v11h-11zM41 42h11v11H41z" fill="#0E6B57"/><path d="M26.500 28.500h11v11h-11z" fill="#B57B12"/>',y:'<rect x="9" y="17" width="46" height="31" rx="9" fill="#FF0000"/><path d="M27 25.500v14l12-7z" fill="#fff"/>',k:'<path d="M10 20h44v35H10z" fill="#000"/><path d="M10 20l5-6h34l5 6z" fill="#2a2a2a"/><path d="M10 27h44v5H10z" fill="#E9BE62"/><path d="M36 39h9v16h-9z" fill="#E9BE62"/>',
 n:'<path d="M20 40c-3-15 6-20 12-24 6 4 15 9 12 24z" fill="#1E8A5F"/><path d="M32 16v-7" stroke="#E9BE62" stroke-width="3"/><path d="M17 40h30v13H17z" fill="#F4EFE2"/>',
 q:'<path d="M32 21c-6-4-13-4-19-2v28c6-2 13-2 19 2 6-4 13-4 19-2V19c-6-2-13-2-19 2z" fill="#F4EFE2"/><path d="M32 21v28M18 27l9 1M18 34l9 1M46 27l-9 1M46 34l-9 1" stroke="#0E6B57" stroke-width="2.5"/>',
 am:'<circle cx="32" cy="32" r="11" fill="#FFD98A"/><path d="M32 10v7M32 47v7M10 32h7M47 32h7M16 16l5 5M43 43l5 5M48 16l-5 5M21 43l-5 5" stroke="#FFD98A" stroke-width="4" stroke-linecap="round"/>',pm:'<path d="M40 14a19 19 0 100 36 22 22 0 010-36z" fill="#FFE9B8"/>',
 s:'<path d="M32 23a9 9 0 100 18 9 9 0 000-18z" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 12v7M32 45v7M12 32h7M45 32h7M18 18l5 5M41 41l5 5M46 18l-5 5M23 41l-5 5" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'},
-BG={k:'#CFE3E8',n:'#CFE3E8',q:'#0E6B57',am:'#2F7EA8',pm:'#2B3A67',s:'#33505a',y:'#fff'};
+BG={ix:'#F4EFE2',k:'#CFE3E8',n:'#CFE3E8',q:'#0E6B57',am:'#2F7EA8',pm:'#2B3A67',s:'#33505a',y:'#fff'};
 function ico(x){return typeof x==='number'?'<i style="background-image:url(ch-'+x+'.jpg)"></i>':'<i style="background-color:'+BG[x]+'"><svg viewBox="0 0 64 64">'+IC[x]+'</svg></i>'}
 function tiles(pl){var s='',i,r;for(r=0;r<ROW.length;r++){i=ROW[r];s+='<div class="tl f" data-y="'+i+'">'+ico(YT[i][2])+(i===5?'<u class="yt"></u>':YT[i][1]||i===18?'':'<u class="web"></u>')+YT[i][0]+'</div>'}return s+(pl?'':'<div class="tl f" data-s="1">'+ico('s')+'الإعدادات</div>')}
 each('.sc',function(e){e.innerHTML=tiles(e.parentNode.id==='e')});
@@ -325,7 +326,7 @@ if(!APP)$('ya').style.display='none';
 /* ---- the Quran: Mohammed Al-Zubaidi from mp3quran.net, each verse written while it is recited, over the moving nature.
    quran.json holds the text as published by quranenc.com and the second at which each verse starts. Never edit the text. ---- */
 /* readers: name, folder on mp3quran.net, file with the second at which each verse starts (the first reader's are inside quran.json) */
-var RD=[['محمد الزبيدي','muhammad-zubaidi',''],['ياسر الدوسري','yasser-dosari','q92'],['المنشاوي','muhammad-minshawi','q112'],['الحصري','mahmoud-husary','q118']],QT={},qpick=0;
+var RD=[['محمد الزبيدي','muhammad-zubaidi',''],['ياسر الدوسري','yasser-dosari','q92'],['المنشاوي','muhammad-minshawi','q112'],['الحصري','mahmoud-husary','q118']],QT={},qpick=0,qhold=false;
 function rd(){return RD[S.qr]?S.qr:0}
 /* the times of the chosen reader; if his file cannot be opened, the first reader goes on */
 function qtimes(cb){var r=rd(),x;if(QT[r]){cb();return}function no(){S.qr=0;save();qtimes(cb)}
@@ -339,11 +340,11 @@ function qname(){return (QD.n[qn-1].indexOf('سورة')===0?'':'سورة ')+QD.n
 function qopen(n){qall=!n;qfail=0;qsay('');set('#qr h4','');var w=qpick;qpick=0;qdata(function(){qtimes(function(){if(!qs||tube===null)return;var p;
 /* the place used to be kept in seconds of the first reader; now it is the verse, so that it holds for every reader */
 if(!S.qp&&S.q){var a=QD.a[S.q[0]-1],i=0;while(i+1<a.length&&a[i+1][1]<=S.q[1]+.05)i++;S.qp=[S.q[0],i]}
-if(w&&qall){if(w.b){S.qp=S.qb;S.qb=null;S.qk=0}else{/* a surah picked from the index: the place before it stays one press away */
+if(w&&qall&&!w.ix){if(w.b){S.qp=S.qb;S.qb=null;S.qk=0}else{/* a surah picked from the index: the place before it stays one press away */
 if(S.qp&&S.qp[0]!==S.qk&&S.qp[0]!==w.n)S.qb=S.qp;S.qk=w.n;S.qp=[w.n,0]}save()}
-p=qall&&S.qp||[1,0];if(n)qload(n,0);else qload(p[0],qat(p[0],p[1]))})})}
+p=qall&&S.qp||[1,0];if(n)qload(n,0);else{qhold=!!(w&&w.ix);qload(p[0],qat(p[0],p[1]));if(qhold){qhold=false;tpl=2;btn();ixOpen()}}})})}
 function qload(n,t){qn=n;qv=-2;qseek=t;if(!qu)qmake();set('#qr h4',qname()+' · القارئ '+RD[rd()][0]);set('#e .nw',qname());qu.src='https://cdn.mp3quran.net/audio/'+RD[rd()][1]+'/r1/'+('00'+n).slice(-3)+'.mp3';qtick();qplay();if(!qw)qwave()}
-function qplay(){if(playing){held=true;return}if(qc&&qc.state!=='running'&&qc.resume)qc.resume();var p=qu.play();if(p&&p['catch'])p['catch'](function(e){if(e.name!=='AbortError'){log('quran '+e.name);if(e.name==='NotAllowedError'){tpl=2;btn()}}})}
+function qplay(){if(qhold)return;if(playing){held=true;return}if(qc&&qc.state!=='running'&&qc.resume)qc.resume();var p=qu.play();if(p&&p['catch'])p['catch'](function(e){if(e.name!=='AbortError'){log('quran '+e.name);if(e.name==='NotAllowedError'){tpl=2;btn()}}})}
 function qstop(){clearTimeout(qt);if(!qu)return;qkeep(true);qu.pause();qu.removeAttribute('src');qu.load();qn=0}
 /* the whole Quran goes on tomorrow from the verse where it stopped today */
 function qkeep(f){if(!qall||!qn||!QD||qseek||!f&&Date.now()-qlast<15e3)return;qlast=Date.now();S.qp=[qn,Math.max(qv,0)];save()}
@@ -368,8 +369,8 @@ for(s='',i=1;i<115;i++)s+='<div class="su f'+(i===qn?' sel':'')+'" data-q="'+i+'
 function ixPlay(w){tubeOpen(2,w)}
 function ixBack(){ixPlay({b:1})}
 /* another reader goes on from the same verse */
-function reader(r){if(r===rd())return;var n=qn,i=qv;qkeep(true);clearTimeout(qt);qu.pause();S.qr=r;save();
-qtimes(function(){if(!qs||qn!==n)return;qfail=0;qload(n,qat(n,i));if(idx){ixDraw();focus($('ixr').querySelector('.sel'))}})}
+function reader(r){if(r===rd())return;var n=qn,i=qv;qkeep(true);clearTimeout(qt);var h=tpl===2;qu.pause();S.qr=r;save();
+qtimes(function(){if(!qs||qn!==n)return;qfail=0;qhold=h;qload(n,qat(n,i));qhold=false;if(idx){ixDraw();focus($('ixr').querySelector('.sel'))}})}
 /* the real sound drives the waves where the TV allows it; otherwise they move gently on their own */
 function qlink(){if(qan)return;var C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(!qc)qc=new C();
 var go=function(){if(qan||qc.state!=='running')return;var s=qc.createMediaElementSource(qu);qan=qc.createAnalyser();qan.fftSize=256;qan.smoothingTimeConstant=.82;s.connect(qan);qan.connect(qc.destination);qb=new Uint8Array(qan.frequencyBinCount);
@@ -409,7 +410,7 @@ var k=cur&&cur.getAttribute('data-k');$('set').innerHTML=s;cur=null;if(k)each('#
 function settings(){open=true;greet(now());build();show('d');focus($('set').querySelector('.f'))}
 function close(){open=false;greet(now());pad=null;if(playing)stop();show(tube===null?lay:'e')}
 function act(e){var y=e.getAttribute('data-y'),k=e.getAttribute('data-k');
-if(y!==null){log('youtube '+y);if(!YT[y][1])site(YT[y][3]);else if(tube!==+y||!tfr&&!qs&&!mv)tubeOpen(+y);else if(qs)ixOpen();return}
+if(y!==null){log('youtube '+y);if(+y===19){if(qs&&QD&&qn)ixOpen();else tubeOpen(2,{ix:1});return}if(!YT[y][1])site(YT[y][3]);else if(tube!==+y||!tfr&&!qs&&!mv)tubeOpen(+y);else if(qs)ixOpen();return}
 if(e.getAttribute('data-q')){ixPlay({n:+e.getAttribute('data-q')});return}if(e.getAttribute('data-r')){reader(+e.getAttribute('data-r'));return}
 if(e.getAttribute('data-t')){tubeAct(e.getAttribute('data-t'));return}
 if(e.getAttribute('data-s')){settings();return}
