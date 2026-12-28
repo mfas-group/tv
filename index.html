@@ -131,8 +131,10 @@ try{var o=JSON.parse(localStorage.getItem('tv')||'{}'),k;for(k in o)S[k]=o[k]}ca
 function save(){try{localStorage.setItem('tv',JSON.stringify(S))}catch(e){}}
 var AD=[['makkah-ali-mulla','علي ملا','مكة'],['makkah-farouq-hadrawi','فاروق حضراوي','مكة'],['makkah-ahmad-khoja','أحمد خوجة','مكة'],['makkah-nayef','نايف فيدة','مكة'],['madinah-surayhi','سريحي','المدينة'],['madinah-numan','مصطفى النعمان','المدينة'],['turkey-rast','مقام رست','تركيا'],['turkey-hicaz','مقام حجاز','تركيا'],['syria-1','أذان سوري','سوريا'],['syria-umayyad-minshawi','المنشاوي','سوريا']];
 var FAJR=['fajr-makkah-ali-mulla','علي ملا','مكة'];
-var DAY=['18675776','12491438','20508053','19177707','1474751','19348572','13044077','19321396'],EVE=['15494310','16473467','20486048'];
-var SC={auto:0,falls:['12491438','1474751'],sea:['20508053','18675776','13044077'],land:['19348572','19177707','19321396']};
+/* long takes, 40 seconds to 2 minutes. The last 3 seconds of a still-standing one melt into its first 3, so it goes round without a cut;
+   ONCE = the camera moves, so such a clip is not repeated: when it ends the next one comes */
+var DAY=['8917645','12009023','17273240','17224424','8917584','12009027','6580767','12009024'],EVE=['8253046','17333606','10718769','15493983'],ONCE={'17333606':1,'15493983':1};
+var SC={auto:0,falls:['17224424','12009023','12009027','12009024'],sea:['8917645','8917584','17333606'],land:['6580767','17273240','8253046','15493983']};
 var /* 0-8 and 16 are always shown; 9-11 from Fajr to Dhuhr; 12-15 from Maghrib to Fajr; 17 on Fridays from Fajr to Maghrib, and it starts by itself when the morning adhkar end; 18 opens the YouTube app itself; 19 opens the index of the surahs. Second column: YouTube embed, then fallbacks; q + number = the recitation of that surah, q0 = the whole Quran from where it stopped; zam and zpm = the morning and evening adhkar, text from our file, sound kept on the TV after the first download; UULF = the long videos of a channel without its Shorts; m: + names = our own clips, kept on the TV (Shorts said "unavailable" inside the TV's player), fifth column = the channel for the YouTube app; empty = the tile opens the site in the fourth column */
 YT=[["الحرم المكي", "IsJTAdC3-Jw 1IjTv6w2mBA", "k"],
 ["الحرم النبوي", "lsOqkXH9reI live_stream?channel=UCROKYPep-UuODNwyipe6JMw", "n"],
@@ -231,10 +233,11 @@ v=document.createElement('video');v.muted=true;v.loop=true;v.setAttribute('plays
 (function paint(t){requestAnimationFrame(paint);if(t-l<30||v.paused||v.readyState<2)return;l=t;x.drawImage(v,0,0,1280,720)})(0)})();
 function scene(first){if(tube!==null&&!qs)return;var L=SC[S.sc]||(curPh==='day'?DAY:EVE);if(first)vi=S.sc==='auto'&&curPh==='day'?Math.floor(now().getTime()/864e5)%L.length:0;else vi++;
 var c=L[vi%L.length];if(c===clip)return;clip=c;vs.style.opacity=0;
-setTimeout(function(){$('bg').style.backgroundImage='url('+c+'.jpg)';v.src=c+'.mp4';v.muted=true;go()},first&&!v.src?0:1500)}
+setTimeout(function(){$('bg').style.backgroundImage='url('+c+'.jpg)';v.loop=!ONCE[c];v.src=c+'.mp4';v.muted=true;go()},first&&!v.src?0:1500)}
 function go(){var p=v.play();if(p&&p['catch'])p['catch'](function(e){if(e.name!=='AbortError')log('video blocked '+e.name)})}
 v.addEventListener('playing',function(){vs.style.opacity=1});v.addEventListener('error',function(){vs.style.opacity=0;log('video error '+clip+' '+(v.error&&v.error.code))});
-setInterval(function(){scene(false)},6*6e4);
+v.addEventListener('ended',function(){if(tube!==null&&!qs)v.loop=true;else if(ONCE[clip])scene(false)});
+setInterval(function(){if(!ONCE[clip])scene(false)},6*6e4);
 
 /* ---- adhan ---- */
 var CALL=16.2,au=new Audio(),touched=APP,playing='',preT;
@@ -452,8 +455,8 @@ s+=opt('alt','الحرمان بالتناوب، كل يوم مؤذن',S.alt,144,
 s+='<h2'+at(1168,104)+'>أذان الفجر <em>«الصلاة خير من النوم»</em></h2>'+opt('fajr','علي ملا · مكة',true,1168,164,552,playing===FAJR[0]?'⏸ وقّف':'▶ اسمع');
 s+='<h2'+at(1168,274)+'>الصوت</h2>'+opt('on','الأذان وقت الصلاة',S.on,1168,334,552,S.on?'شغّال':'مُطفأ')+opt('vol','علوّ الصوت',false,1168,424,552,S.vol+' من 10',0)+opt('try','جرّب الأذان',false,1168,514,246,'▶',0)+opt('pt','أوقات الصلاة',S.pt,1430,514,290,S.pt?'ظاهرة':'مخفية',0)+opt('fam','عبارات العيلة',famOk&&S.fam,1168,614,340,famOk?(S.fam?'شغّال':'مُطفأ'):'رمز',0)+opt('x','رجوع',false,1524,614,196,'',0);
 function pic(k,l,u,sel,x){return '<div class="k f'+(sel?' sel':'')+'" data-k="'+k+'"'+at(x,774)+'><i style="background-image:url('+u+'.jpg)"></i>'+l+'</div>'}
-s+='<h2'+at(0,712)+'>شكل الشاشة</h2>'+pic('lay:auto','يتبدّل لحاله','18675776',S.lay==='auto',0)+pic('lay:a','هادئ','th-1',S.lay==='a',186)+pic('lay:b','لوحة جانبية','th-2',S.lay==='b',372)+pic('lay:c','الساعة بالوسط','th-3',S.lay==='c',558)+pic('lay:l','شبه فاضية','th-4',S.lay==='l',744);
-s+='<h2'+at(976,712)+'>المناظر</h2>'+pic('sc:auto','حسب الوقت','15494310',S.sc==='auto',976)+pic('sc:falls','شلالات','12491438',S.sc==='falls',1162)+pic('sc:sea','بحر وبحيرات','20508053',S.sc==='sea',1348)+pic('sc:land','جبال وصحراء','19348572',S.sc==='land',1534);
+s+='<h2'+at(0,712)+'>شكل الشاشة</h2>'+pic('lay:auto','يتبدّل لحاله','12009027',S.lay==='auto',0)+pic('lay:a','هادئ','th-1',S.lay==='a',186)+pic('lay:b','لوحة جانبية','th-2',S.lay==='b',372)+pic('lay:c','الساعة بالوسط','th-3',S.lay==='c',558)+pic('lay:l','شبه فاضية','th-4',S.lay==='l',744);
+s+='<h2'+at(976,712)+'>المناظر</h2>'+pic('sc:auto','حسب الوقت','15493983',S.sc==='auto',976)+pic('sc:falls','شلالات','17224424',S.sc==='falls',1162)+pic('sc:sea','بحر وبحيرات','8917645',S.sc==='sea',1348)+pic('sc:land','جبال وزهور','6580767',S.sc==='land',1534);
 var k=cur&&cur.getAttribute('data-k');$('set').innerHTML=s;cur=null;if(k)each('#set .f',function(e){if(e.getAttribute('data-k')===k)focus(e)})}
 function settings(){open=true;greet(now());build();show('d');focus($('set').querySelector('.f'))}
 function close(){open=false;greet(now());pad=null;if(playing)stop();show(tube===null?lay:'e');if(bare())empty()}
