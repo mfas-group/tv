@@ -88,7 +88,7 @@ html,body{height:100%;overflow:hidden;background:#1d3f49;color:#fff;font-family:
 .su{box-sizing:border-box;width:137px;height:82px;margin:0 4px 8px;border-radius:14px;background:rgba(255,255,255,.1);text-align:center;font-size:27px;line-height:36px;white-space:nowrap;padding-top:7px}.su em{display:block;font-style:normal;font-size:20px;line-height:26px;color:#FFD98A}.su.sel{background:rgba(255,217,138,.3);box-shadow:inset 0 0 0 3px #FFD98A}.show .su.cur em,.su:hover em{color:#8a5a00}
 /* adhan */
 #ad{display:none;position:absolute;top:0;left:0;width:1920px;height:1080px;text-align:center;background:rgba(5,22,30,.45)}#ad.on{display:block}.pr .s,.pr #snd,.pr #wel,.pr #yt{visibility:hidden}
-#ad p{font-size:60px;margin-top:270px}#ad h3{font-size:210px;font-weight:600;line-height:1.35;color:#FFD98A}#ad.du p{margin-top:190px;font-size:44px}#ad.du h3{font-size:68px;line-height:1.75;width:1500px;margin:40px auto 30px;font-weight:400}#ad.go h3{font-size:120px;line-height:1.5}#ad.go h4{font-size:52px}#ad.ct h3{font-size:210px;line-height:1.35}#ad h4{font-size:44px;font-weight:400}#ad h5{font-size:32px;font-weight:400;position:absolute;bottom:70px;left:0;right:0}
+#ad p{font-size:60px;margin-top:270px}#ad h3{font-size:210px;font-weight:600;line-height:1.35;color:#FFD98A}#ad.du p{margin-top:190px;font-size:44px}#ad.du h3{font-size:68px;line-height:1.75;width:1500px;margin:40px auto 30px;font-weight:400}#ad.go h3{font-size:120px;line-height:1.5}#ad.go h4{font-size:52px}#ad.ct h3{font-size:210px;line-height:1.35}#ad h4{font-size:44px;font-weight:400}#ad h5{font-size:32px;font-weight:400;position:absolute;bottom:64px;left:50%;width:640px;margin-left:-320px;height:88px;line-height:88px;border-radius:44px;background:rgba(255,255,255,.16);box-shadow:0 0 0 4px #FFD98A;font-weight:600;cursor:pointer}#ad h5:hover{background:#fff;color:#14242b}
 #snd{display:none;position:absolute;left:530px;width:620px;top:22px;height:68px;line-height:68px;border-radius:34px;text-align:center;font-size:30px;font-weight:600;background:#FFD98A;color:#14242b;cursor:pointer}#snd.on{display:block}
 </style></head><body>
 <div id="bg"></div><video id="v" muted autoplay playsinline loop></video><div id="dim"></div>
@@ -101,7 +101,7 @@ html,body{height:100%;overflow:hidden;background:#1d3f49;color:#fff;font-family:
 <div class="f" id="fx" data-t="small">✕</div><div id="fb"><div class="o f" data-t="small">✕ رجوع للشاشة</div><div class="o f" data-t="pp"></div></div>
 <div class="s" id="i"><div class="sh"></div><h1>فهرس المصحف</h1><div id="ixr"></div><div id="ixb"></div><div id="ixg"></div></div>
 <div class="s" id="d"><div class="sh"></div><div class="in" id="set"></div></div>
-<div id="ad"><p>حان الآن وقت أذان</p><h3></h3><h4></h4><h5>للإيقاف اضغط OK</h5></div>
+<div id="ad"><p>حان الآن وقت أذان</p><h3></h3><h4></h4><h5>⏹ إيقاف الأذان · اضغط OK</h5></div>
 <div id="wel"></div>
 <div id="snd">اضغط OK لتشغيل الأذان وملء الشاشة</div>
 </div>
@@ -232,31 +232,37 @@ setInterval(function(){scene(false)},6*6e4);
 var CALL=16.2,au=new Audio(),touched=APP,playing='',preT;
 function voice(name){if(name==='الفجر')return FAJR;var i,x=AD[0];for(i=0;i<AD.length;i++)if(AD[i][0]===S.ad)x=AD[i];if(S.alt)x=AD[Math.floor(now().getTime()/864e5)%6];return x}
 function preload(name){if(playing)return;var f=voice(name)[0]+'.mp3';if(au._f!==f){au._f=f;au.src=f;au.preload='auto';au.load()}}
-var held=false;
+var held=false,adT=0;
 function play(x,why,cb){if(tube!==null&&tpl!==2&&!held){held=true;cmd('pauseVideo')}var f=x[0]+'.mp3';if(au._f!==f){au._f=f;au.src=f}try{au.currentTime=0}catch(e){}au.volume=S.vol/10;playing=x[0];
 var p=au.play();function bad(e){if(e&&e.name==='AbortError')return;log(why+' BLOCKED '+(e&&e.name)+' touched='+touched);playing='';if(cb)cb();sound()}
 if(p&&p.then)p.then(function(){log(why+' PLAYED '+x[0]+' touched='+touched)},bad);else setTimeout(function(){if(au.paused)bad();else log(why+' PLAYED '+x[0])},3000)}
-function stop(){au.pause();playing='';aft='';$('ad').className='';$('stage').className='';if(open)build();if(held){held=false;if(tube!==null)cmd('playVideo')}}
-au.addEventListener('ended',function(){if(!aft)stop();else if(aft==='adhan')after();else{playing='';call()}});
+function stop(){au.pause();playing='';aft='';if(S.adk){S.adk=null;save()}$('ad').className='';$('stage').className='';if(open)build();if(held){held=false;if(tube!==null)cmd('playVideo')}}
+au.addEventListener('ended',function(){if(!aft)stop();else if(aft==='adhan')setTimeout(function(){if(aft==='adhan')after()},1500);else{playing='';call()}});
 /* The TV can cut a sound without ever saying that it ended (the Isha screen once stayed for hours), so the clock decides here, every second:
-   the adhan gives way when its sound stands still for 25 seconds or after 6 minutes, the supplication after 45 seconds, and what a sleeping TV left behind is closed */
-var aftT=0,auT=0,auP=-1;
+   the adhan is started again from the same second when its sound stands still, and gives way when that fails for 40 seconds or after 10 minutes, the supplication after 45 seconds, and what a sleeping TV left behind is closed */
+var aftT=0,auT=0,auP=-1,adN='',tries=0,rvT=0;
+function seekTo(t){function f(){au.removeEventListener('loadedmetadata',f);try{au.currentTime=t}catch(e){}}if(au.readyState>0)f();else au.addEventListener('loadedmetadata',f)}
+/* the sound of the adhan stood still: first press play again, then open the file again, always from the second it reached */
+function revive(){var t=auP,p;tries++;log('adhan stood still at '+Math.round(t)+' try '+tries);if(tries>1){au.src=au._f;au.load();seekTo(Math.max(0,t-1))}p=au.play();if(p&&p['catch'])p['catch'](function(){})}
 function phaseTo(a){aft=a;aftT=auT=Date.now();auP=-1}
-function watch(){var t=Date.now(),e=t-aftT;if(au.currentTime!==auP){auP=au.currentTime;auT=t}
+function watch(){var t=Date.now(),e=t-aftT;if(au.currentTime!==auP){if(aft!=='adhan'||au.currentTime>auP||au.currentTime>1)auP=au.currentTime;auT=t}
 if(!aft){if(playing&&au.paused&&t-auT>25e3)stop();return}
-if(aft!=='go'&&e>6e5)stop();else if(aft==='adhan'){if(e>36e4||t-auT>25e3)after();else if(au.paused&&playing&&t-auT>8e3&&t-auT<9500){var p=au.play();if(p&&p['catch'])p['catch'](function(){})}}
+if(aft!=='go'&&e>72e4)stop();else if(aft==='adhan'){if(au.duration>60&&auP>au.duration-3&&t-auT>3e3||e>6e5||t-auT>4e4)after();else if(playing&&t-auT>(au.paused?2e3:5e3)&&t-rvT>5e3){rvT=t;revive()}}
 else if(aft==='dua'&&e>45e3)call()}
 /* the call to prayer in congregation, then the time left to the iqama, then home. A film or recitation that was open goes on instead */
 function call(){if(aft!=='go'){phaseTo('go');$('ad').className='on go'}draw()}
 function count(q){var e=Date.now()-aftT,n=q&&q[2]>0;if(e>12e3&&(!q||q[2]<-30||tube!==null)){stop();return}
-$('ad').className='on go'+(n?' ct':'');set('#ad p',n?'باقي على إقامة '+q[3]:'حيّ على الصلاة');set('#ad h3',n?q[4]:q?'أقيمت صلاة '+q[3]:'هيّا إلى صلاة الجماعة');set('#ad h4',n?'هيّا إلى صلاة الجماعة':'');set('#ad h5','للرجوع للشاشة اضغط OK')}
+$('ad').className='on go'+(n?' ct':'');set('#ad p',n?'باقي على إقامة '+q[3]:'حيّ على الصلاة');set('#ad h3',n?q[4]:q?'أقيمت صلاة '+q[3]:'هيّا إلى صلاة الجماعة');set('#ad h4',n?'هيّا إلى صلاة الجماعة':'');set('#ad h5','✓ تم · اضغط OK')}
 /* when the adhan ends: the supplication (Bukhari 614), then the call to pray in congregation. Both are in one file; the words change at second 16 */
-function after(){phaseTo('dua');$('ad').className='on du';set('#ad p','دعاء بعد الأذان');set('#ad h3','اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ');set('#ad h4','رواه البخاري');
+function after(){phaseTo('dua');$('ad').className='on du';set('#ad h5','✓ تم · اضغط OK');set('#ad p','دعاء بعد الأذان');set('#ad h3','اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ');set('#ad h4','رواه البخاري');
 play(['after-adhan'],'after')}
 au.addEventListener('timeupdate',function(){if(aft==='dua'&&playing==='after-adhan'&&au.currentTime>CALL)call()});
-function adhan(name){var x=voice(name);if(open)close();if(tube!==null)yc('on');phaseTo('adhan');set('#ad h5','للإيقاف اضغط OK');set('#ad p','حان الآن وقت أذان');set('#ad h3',name);set('#ad h4','بصوت '+x[1]+' · '+x[2]);$('ad').className='on';$('stage').className='pr';
+function adhan(name){var x=voice(name);if(open)close();if(tube!==null)yc('on');phaseTo('adhan');adT=Date.now();adN=name;tries=0;set('#ad h5','⏹ إيقاف الأذان · اضغط OK');set('#ad p','حان الآن وقت أذان');set('#ad h3',name);set('#ad h4','بصوت '+x[1]+' · '+x[2]);$('ad').className='on';$('stage').className='pr';
 play(x,'adhan '+name)}
-$('ad').addEventListener('click',function(e){e.stopPropagation();stop()});
+/* the page was closed or opened again in the middle of an adhan: go on from the same second */
+function adKeep(){if(aft==='adhan'&&playing&&au.currentTime>1){S.adk=[adN,au._f,au.currentTime,Date.now()];save()}else if(aft!=='adhan'&&S.adk){S.adk=null;save()}}
+function adBack(){var a=S.adk;if(!a)return;S.adk=null;save();if(!APP||!S.on||Date.now()-a[3]>12e4)return;adhan(a[0]);if(au._f===a[1])seekTo(a[2])}
+$('ad').addEventListener('click',function(e){e.stopPropagation();if(e.target===$('ad').querySelector('h5'))stop()});
 /* a newer version is saved on the TV and waits for one press */
 var fresh=false;
 function sound(){$('snd').innerHTML=fresh?'نزل تحديث جديد، اضغط OK':'اضغط OK لتشغيل الأذان وملء الشاشة';$('snd').className=touched&&!fresh?'':'on'}
@@ -439,7 +445,7 @@ var a=cur.getBoundingClientRect(),ax=(a.left+a.right)/2,ay=(a.top+a.bottom)/2;
 for(i=0;i<l.length;i++){if(l[i]===cur)continue;var b=l[i].getBoundingClientRect(),x=(b.left+b.right)/2-ax,y=(b.top+b.bottom)/2-ay,al=dx?x*dx:y*dy,of=Math.abs(dx?y:x);
 if(al<8)continue;var sc=al+of*2.5;if(sc<bs){bs=sc;best=l[i]}}if(best)focus(best)}
 document.addEventListener('keydown',function(e){var k=e.keyCode,first=!touched;touch();
-if($('ad').className){e.preventDefault();if(!first)stop();return}
+if($('ad').className){if(k===13||k===10009||k===27||k===8){e.preventDefault();if(!first&&Date.now()-adT>1500)stop()}else if(k>=37&&k<=40)e.preventDefault();return}
 if(tube!==null&&!open){if(k===10009||k===27||k===8){e.preventDefault();if(idx)ixClose();else tubeBack();return}
 if(big()&&(k===13||k>=37&&k<=40)){e.preventDefault();if(/ bar/.test($('yt').className)){bar();if(k===13)act(cur);else move(k===37?-1:k===39?1:0,0)}else bar();return}}
 if(k===37||k===38||k===39||k===40){e.preventDefault();if(!first)move(k===37?-1:k===39?1:0,k===38?-1:k===40?1:0);else focus(first1())}
@@ -460,7 +466,7 @@ addEventListener('resize',fit);fit();
 document.addEventListener('visibilitychange',function(){log('visibility '+document.visibilityState);if(document.visibilityState==='visible'){if(tube===null)go();if(touched)awake()}});
 window.tvBack=function(){if($('ad').className){stop();return true}if(open){close();return true}if(tube!==null){tubeBack();return true}return false};
 window.tvUpdate=function(){var t=setInterval(function(){if(!playing&&!aft&&!open&&tube===null){clearInterval(t);location.reload()}},5000)};
-var t0=Date.now(),last=t0,n=0;setInterval(function(){var t=Date.now();if(t-last>20000)log('gap '+Math.round((t-last)/1000)+'s');last=t;watch();draw();if(tube===null&&v.paused&&v.src&&document.visibilityState!=='hidden')go();if(++n%60===0)log('alive '+Math.round((t-t0)/1000)+'s video='+(v.paused?'paused':'playing'))},1000);
-draw();if(S.code)family(S.code,function(ok){log('family '+ok)});sound();log('open '+innerWidth+'x'+innerHeight+' dpr='+(window.devicePixelRatio||1)+' '+navigator.userAgent);
+var t0=Date.now(),last=t0,n=0;setInterval(function(){var t=Date.now();if(t-last>20000)log('gap '+Math.round((t-last)/1000)+'s');last=t;watch();draw();if(n%3===0)adKeep();if(tube===null&&v.paused&&v.src&&document.visibilityState!=='hidden')go();if(++n%60===0)log('alive '+Math.round((t-t0)/1000)+'s video='+(v.paused?'paused':'playing'))},1000);
+draw();adBack();if(S.code)family(S.code,function(ok){log('family '+ok)});sound();log('open '+innerWidth+'x'+innerHeight+' dpr='+(window.devicePixelRatio||1)+' '+navigator.userAgent);
 })();
 </script></body></html>
